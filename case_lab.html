@@ -48,14 +48,19 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
  .warmup{margin-block:24px 0}
  .warmup h2{font-size:clamp(1.65rem,3vw,2.4rem)}
  .warmup>p{margin-top:7px;max-width:76ch}
- .warmup-intro{color:var(--muted)}
- .warmup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
- .warmup-grid ol{margin-bottom:5px}
+ .crime-theory{margin-top:20px}
+ .crime-theory>p{margin-top:7px;max-width:76ch}
+ .crime-theory details{margin-top:8px}
+ .crime-theory dl{margin:8px 0 0;max-width:76ch}
+ .crime-theory dt{font-weight:680}
+ .crime-theory dd{margin:0 0 8px}
+ .warmup-questions{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+ .warmup ol{margin-bottom:0;max-width:76ch}
+ .warmup-discussion{margin-top:15px;background:#f1f5ef}
  .warmup-answer{padding:3px 0;margin:3px 0 8px;border:0;background:transparent}
  .warmup-answer summary{font-size:.86rem}
  .warmup-answer p{margin:4px 0 0;color:var(--muted)}
  #case-label{scroll-margin-top:16px}
- @media(max-width:680px){.warmup-grid{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -64,12 +69,22 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
 <section class="hero"><div class="wrap"><div><div class="course" id="course"></div><h1 id="heading"></h1><p id="intro"></p></div><div class="hero-art" aria-hidden="true"><i></i><i></i></div></div></section>
 <section class="wrap panel warmup" aria-labelledby="warmup-title">
  <h2 id="warmup-title"></h2>
- <p id="warmup-intro" class="warmup-intro"></p>
  <p id="warmup-theory"></p>
- <div class="warmup-grid">
-  <details><summary id="warmup-check"></summary><ol id="warmup-questions"></ol></details>
-  <details><summary id="warmup-discussion"></summary><p id="warmup-discussion-intro"></p><ol id="warmup-prompts"></ol></details>
- </div>
+ <section class="crime-theory" aria-labelledby="crime-title">
+  <h3 id="crime-title"></h3>
+  <p id="crime-intro"></p>
+  <div id="crime-groups"></div>
+  <details><summary id="crime-sources-label"></summary><ul id="crime-sources"></ul></details>
+ </section>
+ <section class="warmup-questions" aria-labelledby="warmup-check">
+  <h3 id="warmup-check"></h3>
+  <ol id="warmup-questions"></ol>
+ </section>
+</section>
+<section class="wrap panel warmup warmup-discussion" aria-labelledby="warmup-discussion">
+ <h2 id="warmup-discussion"></h2>
+ <p id="warmup-discussion-intro"></p>
+ <ol id="warmup-prompts"></ol>
  <div class="actions"><button type="button" class="btn primary" id="warmup-next"></button></div>
 </section>
 <div class="wrap layout">
@@ -1538,11 +1553,286 @@ function createCyberLab(root, state, save) {
 </script>
 <script>
 "use strict";
+const crimeGlossary = {
+ "pl": [
+  [
+   "Pojęcia ze Sprawy Liny",
+   [
+    [
+     "Oszustwo na fałszywe ogłoszenie",
+     "Ktoś przyjmuje zapłatę za pokój, towar lub usługę, których nie zamierza zapewnić."
+    ],
+    [
+     "Phishing",
+     "Wiadomość lub strona podszywa się pod zaufane źródło, żeby nakłonić odbiorcę np. do podania hasła, kodu lub danych karty."
+    ],
+    [
+     "Sygnały manipulacji",
+     "Podszywanie się i presja na szybką wpłatę to techniki socjotechniki. Presja jest sygnałem ostrzegawczym. Podejrzenie phishingu pojawia się np. wtedy, gdy fałszywa wiadomość kieruje do rzekomego logowania."
+    ],
+    [
+     "Niezależna weryfikacja",
+     "Działanie ochronne. Informację sprawdzamy za pomocą źródła lub kontaktu znalezionego samodzielnie."
+    ]
+   ]
+  ],
+  [
+   "Przestępstwa wymierzone w systemy i dane",
+   [
+    [
+     "Nieuprawniony dostęp",
+     "Wejście na konto lub do systemu bez upoważnienia."
+    ],
+    [
+     "Przejęcie konta",
+     "Uzyskanie kontroli nad cudzym kontem i możliwość działania w imieniu jego właściciela."
+    ],
+    [
+     "Nieuprawnione przechwytywanie danych",
+     "Uzyskanie bez upoważnienia danych przesyłanych w prywatnej komunikacji."
+    ],
+    [
+     "Ingerencja w dane",
+     "Nieuprawniona zmiana, usuwanie lub blokowanie dostępu do danych."
+    ],
+    [
+     "Zakłócanie działania systemu, DoS i DDoS",
+     "Ataki odmowy usługi utrudniają uprawnionym osobom korzystanie z serwisu. W DDoS zakłócenie pochodzi z wielu źródeł."
+    ],
+    [
+     "Złośliwe oprogramowanie (malware)",
+     "Program zaprojektowany, by wyrządzić szkodę. Wirus, robak, trojan i oprogramowanie szpiegujące to przykłady."
+    ],
+    [
+     "Ransomware",
+     "Złośliwe oprogramowanie związane z żądaniem okupu, często po zablokowaniu dostępu do danych lub systemu."
+    ],
+    [
+     "Botnet",
+     "Sieć przejętych urządzeń kontrolowanych przez inną osobę. To infrastruktura, która może służyć do popełniania wielu przestępstw."
+    ],
+    [
+     "Cryptojacking",
+     "Nieuprawnione wykorzystywanie cudzego urządzenia do wydobywania kryptowalut."
+    ],
+    [
+     "Przestępcze wykorzystanie narzędzi lub danych dostępowych",
+     "Kategoria obejmująca określone działania, np. obrót danymi dostępowymi w celu popełnienia przestępstwa."
+    ]
+   ]
+  ],
+  [
+   "Oszustwa i nadużycia ułatwiane przez internet",
+   [
+    [
+     "Smishing, vishing, quishing, spear phishing",
+     "Nazwy odmian phishingu. Smishing wykorzystuje SMS, vishing rozmowę głosową, quishing kod QR. Spear phishing jest kierowany do konkretnej osoby lub organizacji."
+    ],
+    [
+     "Kradzież tożsamości",
+     "Bezprawne wykorzystanie cudzych danych, np. przy zaciąganiu zobowiązania na czyjeś nazwisko."
+    ],
+    [
+     "Oszustwa zakupowe i płatnicze",
+     "Obejmują m.in. fikcyjne sklepy, podszywanie się pod kupującego oraz nieuprawnione płatności cudzymi danymi."
+    ],
+    [
+     "Oszustwo na zaliczkę",
+     "Ktoś pobiera z góry pieniądze w zamian za obietnicę, której nie zamierza spełnić. Tak można opisać scenariusz fałszywej oferty dla Liny."
+    ],
+    [
+     "Oszustwo inwestycyjne",
+     "Fałszywa oferta inwestycji ma skłonić do przekazania środków, np. przez obietnicę łatwego zysku."
+    ],
+    [
+     "Oszustwo romantyczne",
+     "Sprawca buduje pozorną relację i wykorzystuje zaufanie do wyłudzenia pieniędzy lub innych korzyści."
+    ],
+    [
+     "Oszustwo na fakturę i BEC",
+     "W BEC (business email compromise) wiadomość udaje korespondencję służbową, np. prośbę dostawcy o zapłatę na zmienione konto."
+    ],
+    [
+     "Fałszerstwo komputerowe",
+     "Wytworzenie lub zmiana danych, by zostały potraktowane jako autentyczne, np. podrobiony dokument cyfrowy."
+    ],
+    [
+     "Wymuszenie i szantaż online",
+     "Groźba szkody lub ujawnienia danych służy wywarciu nacisku, np. w celu uzyskania zapłaty. Szantaż materiałami intymnymi bywa określany jako sextortion."
+    ]
+   ]
+  ],
+  [
+   "Inne kategorie czynów popełnianych online",
+   [
+    [
+     "Uporczywe nękanie online (cyberstalking)",
+     "Powtarzające się nękanie konkretnej osoby przy użyciu usług cyfrowych."
+    ],
+    [
+     "Naruszenia prywatności i ujawnianie danych (doxxing)",
+     "Upowszechnianie informacji pozwalających zidentyfikować osobę, które może narazić ją na dalszą szkodę."
+    ],
+    [
+     "Wykorzystywanie seksualne dzieci online",
+     "Kategoria obejmuje czyny związane m.in. z materiałami przedstawiającymi seksualne wykorzystywanie dzieci."
+    ],
+    [
+     "Naruszenia praw autorskich online",
+     "W określonych przypadkach bezprawne rozpowszechnianie chronionych utworów online może stanowić przestępstwo."
+    ]
+   ]
+  ]
+ ],
+ "en": [
+  [
+   "Terms from Lina’s case",
+   [
+    [
+     "Fake listing scam",
+     "Someone takes payment for a room, item or service they do not intend to provide."
+    ],
+    [
+     "Phishing",
+     "A message or page impersonates a trusted source to get someone to share a password, code or card details, among other possible aims."
+    ],
+    [
+     "Signs of manipulation",
+     "Impersonation and pressure to pay quickly are social engineering techniques. Urgency is a warning sign. A deceptive message asking someone to sign in on an impostor page is a reason to suspect phishing."
+    ],
+    [
+     "Independent verification",
+     "A protective action. Check a claim using a source or contact you found independently."
+    ]
+   ]
+  ],
+  [
+   "Offences targeting systems and data",
+   [
+    [
+     "Unauthorised access",
+     "Accessing an account or system without permission."
+    ],
+    [
+     "Account takeover",
+     "Gaining control of someone else’s account and being able to act in their name."
+    ],
+    [
+     "Unauthorised interception",
+     "Obtaining data in transit during private communications without permission."
+    ],
+    [
+     "Data interference",
+     "Changing, deleting or blocking access to data without permission."
+    ],
+    [
+     "System interference, DoS and DDoS",
+     "Denial-of-service attacks disrupt a service for legitimate users. In DDoS, the disruption comes from multiple sources."
+    ],
+    [
+     "Malware",
+     "Software designed to cause harm. Examples include viruses, worms, Trojans and spyware."
+    ],
+    [
+     "Ransomware",
+     "Malware associated with an extortion demand, often after access to data or systems has been blocked."
+    ],
+    [
+     "Botnet",
+     "A network of compromised devices controlled by someone else. It is infrastructure that can support various crimes."
+    ],
+    [
+     "Cryptojacking",
+     "Using someone else’s device to mine cryptocurrency without permission."
+    ],
+    [
+     "Criminal misuse of tools or access credentials",
+     "A category covering specific acts, such as trading access credentials for a criminal purpose."
+    ]
+   ]
+  ],
+  [
+   "Fraud and abuse facilitated by the internet",
+   [
+    [
+     "Smishing, vishing, quishing and spear phishing",
+     "Forms of phishing. Smishing uses texts, vishing uses voice calls and quishing uses QR codes. Spear phishing targets a particular person or organisation."
+    ],
+    [
+     "Identity theft",
+     "Unlawful use of someone else’s personal information, for example to take out a loan in their name."
+    ],
+    [
+     "Shopping and payment fraud",
+     "Examples include fake shops, buyer impersonation and unauthorised payments using another person’s details."
+    ],
+    [
+     "Advance-fee fraud",
+     "Someone collects money up front for a promise they do not intend to keep. This describes the fake listing scenario in Lina’s case."
+    ],
+    [
+     "Investment fraud",
+     "A fake investment offer seeks to induce someone to hand over funds, for example by promising easy returns."
+    ],
+    [
+     "Romance fraud",
+     "A scammer builds an apparent romantic relationship and uses the resulting trust to obtain money or other benefits."
+    ],
+    [
+     "Invoice fraud and business email compromise (BEC)",
+     "In BEC, a message appears to be legitimate business correspondence, for example a supplier’s instruction to pay into a different account."
+    ],
+    [
+     "Computer-related forgery",
+     "Creating or changing data so they will be treated as authentic, such as a forged digital document."
+    ],
+    [
+     "Online extortion and blackmail",
+     "A threat of harm or disclosure is used to pressure someone, for example into paying. Blackmail involving intimate material is often called sextortion."
+    ]
+   ]
+  ],
+  [
+   "Other categories of offences committed online",
+   [
+    [
+     "Cyberstalking",
+     "Repeated harassment of a specific person through digital services."
+    ],
+    [
+     "Privacy violations and doxxing",
+     "Publishing identifying information about someone in a way that can expose them to further harm."
+    ],
+    [
+     "Online child sexual exploitation",
+     "A category covering offences including those involving child sexual abuse material."
+    ],
+    [
+     "Online copyright infringement",
+     "In certain circumstances, distributing protected works online without permission can be a criminal offence."
+    ]
+   ]
+  ]
+ ]
+};
+
+const crimeSources = [
+ ["Rada Europy · Konwencja budapeszteńska, art. 2–10", "Council of Europe · Budapest Convention, Articles 2–10", "https://rm.coe.int/special-edition-budapest-convention-en-2022/1680a6992e"],
+ ["Europol · Ataki cybernetyczne", "Europol · Cyber-attacks", "https://www.europol.europa.eu/crime-areas/cyber-attacks"],
+ ["CERT Polska · Jak rozpoznać phishing", "CERT Polska · Recognising phishing (in Polish)", "https://wiedza.cert.pl/bezpieczenstwo-osobiste/rozpoznanie-phishingu/"],
+ ["CERT Polska · Oszustwa na portalach ogłoszeniowych", "CERT Polska · Listing scams (in Polish)", "https://cert.pl/posts/2022/04/classiscam/"],
+ ["INTERPOL · Oszustwa finansowe", "INTERPOL · Financial fraud", "https://www.interpol.int/en/News-and-Events/News/2024/INTERPOL-Financial-Fraud-assessment-A-global-threat-boosted-by-technology"],
+ ["FBI · Oszustwa w korespondencji służbowej (BEC)", "FBI · Business email compromise", "https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise"],
+ ["eSafety Commissioner · Ujawnianie cudzych danych (doxxing)", "eSafety Commissioner · Doxxing", "https://www.esafety.gov.au/industry/tech-trends-and-challenges/doxing"]
+];
+
 const warmupCopy = {
  pl: {
-  title:"Zanim wybierzecie studium przypadku",
-  intro:"Przejdźcie przez pytania do teorii, a potem porozmawiajcie o jednym z pytań w grupie.",
+  title:"Teoria przed studiami przypadków",
   theory:"Globalne procesy społeczne widać w tym, jak przez granice przemieszczają się ludzie, pieniądze, towary i informacje. Platformy oraz inne instytucje pośredniczą w tych przepływach. Ludzie korzystają z tych samych usług w różnych warunkach, więc mogą zyskiwać różne możliwości i ponosić różne koszty.",
+  crimeTitle:"Rodzaje cyberprzestępczości",
+  crimeIntro:"Komputer lub sieć mogą być celem ataku albo narzędziem ułatwiającym oszustwo czy nękanie. Jedno zdarzenie może łączyć kilka kategorii: phishing może prowadzić do przejęcia konta. Poniżej znajdziecie najważniejsze rodzaje czynów, nazwy technik oraz sygnały ostrzegawcze. Prawna ocena zdarzenia zależy od kraju i okoliczności.",
+  crimeSources:"Źródła do teorii",
   check:"Pytania do teorii",
   answer:"Pokaż przykładową odpowiedź",
   discussion:"Pytania do dyskusji",
@@ -1554,7 +1844,9 @@ const warmupCopy = {
    ["Co pokazuje metafora globalnej wioski?", "Ludzie mogą szybko wymieniać informacje na odległość. Nadal mogą ich obowiązywać różne przepisy, a instytucje, z których pomocy korzystają, mogą działać w różnych krajach."],
    ["Czym różnią się dostęp do internetu, umiejętności cyfrowe i korzyści z korzystania z sieci?", "Dostęp pozwala otworzyć portal z ofertami. Umiejętności pomagają porównać oferty i sprawdzić ich źródło. Korzyść pojawia się, kiedy dzięki temu ktoś znajduje mieszkanie."],
    ["Co w sieci może wyglądać wiarygodnie, a co pomaga potwierdzić informację?", "Profesjonalne zdjęcia i logo mogą wzbudzić zaufanie. Informację pomaga potwierdzić kontakt za pomocą adresu lub numeru znalezionego samodzielnie w oficjalnym źródle."],
-   ["Jak odróżnić phishing od presji na szybką płatność?", "Przy phishingu ktoś używa np. fałszywej strony logowania, żeby wyłudzić dane. Sama presja czasu może wystąpić w oszustwie z płatnością i daje powód, by zweryfikować ofertę."]
+   ["Jak odróżnić phishing od presji na szybką płatność?", "Przy phishingu ktoś używa np. fałszywej strony logowania, żeby wyłudzić dane. Sama presja czasu może wystąpić w oszustwie z płatnością i daje powód, by zweryfikować ofertę."],
+   ["Czym różnią się ransomware i DDoS?", "Ransomware wiąże się z żądaniem okupu, często po zablokowaniu dostępu do danych. DDoS polega na zakłóceniu dostępności usługi z wielu źródeł."],
+   ["Jak nazwiecie phishing przez SMS, rozmowę głosową i kod QR?", "Kolejno: smishing, vishing i quishing."]
   ],
   prompts:[
    "Wybierzcie codzienną czynność, np. zakup ubrania online. Kto i gdzie musi wykonać pracę, żeby była możliwa? Czyj wkład najłatwiej przeoczyć?",
@@ -1564,9 +1856,11 @@ const warmupCopy = {
   ]
  },
  en: {
-  title:"Before you choose a case study",
-  intro:"Work through the theory questions, then choose one question to discuss in your group.",
+  title:"Theory before the case studies",
   theory:"Global social processes are visible in the movement of people, money, goods and information across borders. Platforms and other institutions shape these flows. People use the same services under different conditions, so they may gain different opportunities and bear different costs.",
+  crimeTitle:"Types of cybercrime",
+  crimeIntro:"A computer or network can be the target of an attack or a tool that facilitates fraud or harassment. One incident can span several categories: phishing can lead to account takeover. The sections below cover major types of offences, names of techniques and warning signs. The legal classification depends on the country and circumstances.",
+  crimeSources:"Theory sources",
   check:"Theory questions",
   answer:"Show a sample answer",
   discussion:"Discussion questions",
@@ -1578,7 +1872,9 @@ const warmupCopy = {
    ["What does the global village metaphor help us see?", "People can share information quickly across distance. They may still be subject to different regulations and rely on institutions based in different countries."],
    ["How do internet access, digital skills and the benefits of using the internet differ?", "Access lets someone open a housing portal. Skills help them compare listings and check their source. A benefit arises when using the portal actually helps them find somewhere to live."],
    ["What can look credible online, and what helps verify a claim?", "Professional photographs and logos may inspire trust. Finding an official contact independently can help verify a claim."],
-   ["How can you distinguish phishing from pressure to pay quickly?", "Phishing uses deception, such as a fake sign-in page, to obtain information. Pressure to pay quickly can be part of a payment scam and gives you a reason to verify the offer."]
+   ["How can you distinguish phishing from pressure to pay quickly?", "Phishing uses deception, such as a fake sign-in page, to obtain information. Pressure to pay quickly can be part of a payment scam and gives you a reason to verify the offer."],
+   ["How do ransomware and DDoS differ?", "Ransomware involves an extortion demand, often after access to data has been blocked. DDoS disrupts a service from multiple sources."],
+   ["What do we call phishing through text messages, voice calls and QR codes?", "Smishing, vishing and quishing, respectively."]
   ],
   prompts:[
    "Choose an everyday activity, such as buying clothes online. Who has to work, and where, to make it possible? Whose work is easiest to overlook?",
@@ -1699,14 +1995,45 @@ function itemList(id, texts) {
  }));
 }
 
+function renderCrimeTheory() {
+ byId("crime-groups").replaceChildren(...crimeGlossary[lang].map(([title, terms], index) => {
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  const definitions = document.createElement("dl");
+  summary.textContent = title;
+  details.open = index === 0;
+  for (const [term, definition] of terms) {
+   const name = document.createElement("dt");
+   const meaning = document.createElement("dd");
+   name.textContent = term;
+   meaning.textContent = definition;
+   definitions.append(name, meaning);
+  }
+  details.append(summary, definitions);
+  return details;
+ }));
+ byId("crime-sources").replaceChildren(...crimeSources.map(([pl, en, url]) => {
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.textContent = lang === "pl" ? pl : en;
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  item.append(link);
+  return item;
+ }));
+}
+
 function renderWarmup() {
  const warmup = warmupCopy[lang];
  const texts = {
-  "warmup-title":warmup.title, "warmup-intro":warmup.intro, "warmup-theory":warmup.theory,
+  "warmup-title":warmup.title, "warmup-theory":warmup.theory,
+  "crime-title":warmup.crimeTitle, "crime-intro":warmup.crimeIntro, "crime-sources-label":warmup.crimeSources,
   "warmup-check":warmup.check, "warmup-discussion":warmup.discussion,
   "warmup-discussion-intro":warmup.discussionIntro, "warmup-next":warmup.next
  };
  Object.entries(texts).forEach(([id, value]) => put(id, value));
+ renderCrimeTheory();
  itemList("warmup-prompts", warmup.prompts);
  byId("warmup-questions").replaceChildren(...warmup.questions.map(([question, answer]) => {
   const item = document.createElement("li");
