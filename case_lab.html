@@ -45,14 +45,35 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
  .cy-summary-part .cy-summary-pages{margin:3px 0 0;color:var(--muted);font-size:.84rem}
  .cy-summary-prompt{margin-top:16px;padding:10px 12px;border-radius:6px;background:var(--soft)}
  .cy-summary-prompt ol{margin:6px 0 0}
+ .warmup{margin-block:24px 0}
+ .warmup h2{font-size:clamp(1.65rem,3vw,2.4rem)}
+ .warmup>p{margin-top:7px;max-width:76ch}
+ .warmup-intro{color:var(--muted)}
+ .warmup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .warmup-grid ol{margin-bottom:5px}
+ .warmup-answer{padding:3px 0;margin:3px 0 8px;border:0;background:transparent}
+ .warmup-answer summary{font-size:.86rem}
+ .warmup-answer p{margin:4px 0 0;color:var(--muted)}
+ #case-label{scroll-margin-top:16px}
+ @media(max-width:680px){.warmup-grid{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
 <a class="skip" href="#case-title" id="skip"></a>
 <header class="top"><div class="wrap"><div class="brand"><span class="brand-mark" aria-hidden="true">◎</span><span>Global Social Processes</span></div><div class="languages" role="group" aria-label="Język / Language"><button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div></header>
 <section class="hero"><div class="wrap"><div><div class="course" id="course"></div><h1 id="heading"></h1><p id="intro"></p></div><div class="hero-art" aria-hidden="true"><i></i><i></i></div></div></section>
+<section class="wrap panel warmup" aria-labelledby="warmup-title">
+ <h2 id="warmup-title"></h2>
+ <p id="warmup-intro" class="warmup-intro"></p>
+ <p id="warmup-theory"></p>
+ <div class="warmup-grid">
+  <details><summary id="warmup-check"></summary><ol id="warmup-questions"></ol></details>
+  <details><summary id="warmup-discussion"></summary><p id="warmup-discussion-intro"></p><ol id="warmup-prompts"></ol></details>
+ </div>
+ <div class="actions"><button type="button" class="btn primary" id="warmup-next"></button></div>
+</section>
 <div class="wrap layout">
-<aside class="sidebar"><h2 id="case-label"></h2><button type="button" class="case-button cy-entry" id="cy-open"><span class="symbol" aria-hidden="true">⌕</span><span><strong id="cy-name"></strong><small id="cy-caption"></small></span></button><nav class="case-list" id="case-list" aria-labelledby="case-label"></nav><div class="aside-actions"><button type="button" class="btn" id="random"></button></div><details class="teacher"><summary id="teacher"></summary><p id="teacher-intro"></p><ul id="timing"></ul><p id="teacher-tip"></p></details></aside>
+<aside class="sidebar"><h2 id="case-label" tabindex="-1"></h2><button type="button" class="case-button cy-entry" id="cy-open"><span class="symbol" aria-hidden="true">⌕</span><span><strong id="cy-name"></strong><small id="cy-caption"></small></span></button><nav class="case-list" id="case-list" aria-labelledby="case-label"></nav><div class="aside-actions"><button type="button" class="btn" id="random"></button></div><details class="teacher"><summary id="teacher"></summary><p id="teacher-intro"></p><ul id="timing"></ul><p id="teacher-tip"></p></details></aside>
 <main class="panel" id="case-panel" aria-labelledby="case-title">
 <div class="kicker" id="theme"></div><h2 class="case-title" id="case-title" tabindex="-1"></h2><p class="story" id="story"></p>
 <p class="concept"><strong id="concept-name"></strong> <span id="concept"></span><span class="privacy" id="concept-source" style="display:block" hidden></span></p>
@@ -1517,6 +1538,57 @@ function createCyberLab(root, state, save) {
 </script>
 <script>
 "use strict";
+const warmupCopy = {
+ pl: {
+  title:"Zanim wybierzecie studium przypadku",
+  intro:"Przejdźcie przez pytania do teorii, a potem porozmawiajcie o jednym z pytań w grupie.",
+  theory:"Globalne procesy społeczne widać w tym, jak przez granice przemieszczają się ludzie, pieniądze, towary i informacje. Platformy oraz inne instytucje pośredniczą w tych przepływach. Ludzie korzystają z tych samych usług w różnych warunkach, więc mogą zyskiwać różne możliwości i ponosić różne koszty.",
+  check:"Pytania do teorii",
+  answer:"Pokaż przykładową odpowiedź",
+  discussion:"Pytania do dyskusji",
+  discussionIntro:"Wybierzcie jedno pytanie. Podajcie przykład, a potem spróbujcie opisać go z perspektywy dwóch osób lub instytucji.",
+  next:"Przejdź do wyboru przypadku",
+  questions:[
+   ["Kiedy lokalne zdarzenie można powiązać z globalnym procesem społecznym?", "Kiedy jego przebieg zależy od relacji między miejscami lub instytucjami w różnych krajach. Zakup ubrania w Polsce może zależeć od cen materiałów, warunków pracy i decyzji firm na innych rynkach."],
+   ["Jakie dwa różne przepływy mogą wystąpić przy jednym zdarzeniu?", "Osoba wyjeżdża do pracy i przesyła pieniądze rodzinie. Ludzie i pieniądze przekraczają granicę, czasem w przeciwnych kierunkach."],
+   ["Co pokazuje metafora globalnej wioski?", "Ludzie mogą szybko wymieniać informacje na odległość. Nadal mogą ich obowiązywać różne przepisy, a instytucje, z których pomocy korzystają, mogą działać w różnych krajach."],
+   ["Czym różnią się dostęp do internetu, umiejętności cyfrowe i korzyści z korzystania z sieci?", "Dostęp pozwala otworzyć portal z ofertami. Umiejętności pomagają porównać oferty i sprawdzić ich źródło. Korzyść pojawia się, kiedy dzięki temu ktoś znajduje mieszkanie."],
+   ["Co w sieci może wyglądać wiarygodnie, a co pomaga potwierdzić informację?", "Profesjonalne zdjęcia i logo mogą wzbudzić zaufanie. Informację pomaga potwierdzić kontakt za pomocą adresu lub numeru znalezionego samodzielnie w oficjalnym źródle."],
+   ["Jak odróżnić phishing od presji na szybką płatność?", "Przy phishingu ktoś używa np. fałszywej strony logowania, żeby wyłudzić dane. Sama presja czasu może wystąpić w oszustwie z płatnością i daje powód, by zweryfikować ofertę."]
+  ],
+  prompts:[
+   "Wybierzcie codzienną czynność, np. zakup ubrania online. Kto i gdzie musi wykonać pracę, żeby była możliwa? Czyj wkład najłatwiej przeoczyć?",
+   "Dwie osoby mają taki sam dostęp do internetu. Jedna znacznie częściej znajduje wiarygodną pomoc online. Jakie różnice w ich sytuacji mogłyby to wyjaśnić?",
+   "Kto może zrobić najwięcej, by ograniczyć oszustwa na platformie ogłoszeniowej? Porównajcie możliwości użytkowników, platformy i instytucji publicznych.",
+   "Jakie dane pozwoliłyby sprawdzić, czy nowe zasady na platformie ograniczają szkody? Jakich doświadczeń użytkowników te dane mogłyby nie pokazać?"
+  ]
+ },
+ en: {
+  title:"Before you choose a case study",
+  intro:"Work through the theory questions, then choose one question to discuss in your group.",
+  theory:"Global social processes are visible in the movement of people, money, goods and information across borders. Platforms and other institutions shape these flows. People use the same services under different conditions, so they may gain different opportunities and bear different costs.",
+  check:"Theory questions",
+  answer:"Show a sample answer",
+  discussion:"Discussion questions",
+  discussionIntro:"Choose one question. Give an example, then describe it from the perspectives of two people or organisations.",
+  next:"Go to the case studies",
+  questions:[
+   ["When can a local event be linked to a global social process?", "When it depends on relationships between places or institutions across countries. Buying clothes in Poland may depend on material prices, working conditions and company decisions in other markets."],
+   ["Which two different flows could occur in a single event?", "Someone moves abroad for work and sends money to their family. People and money cross borders, sometimes in opposite directions."],
+   ["What does the global village metaphor help us see?", "People can share information quickly across distance. They may still be subject to different regulations and rely on institutions based in different countries."],
+   ["How do internet access, digital skills and the benefits of using the internet differ?", "Access lets someone open a housing portal. Skills help them compare listings and check their source. A benefit arises when using the portal actually helps them find somewhere to live."],
+   ["What can look credible online, and what helps verify a claim?", "Professional photographs and logos may inspire trust. Finding an official contact independently can help verify a claim."],
+   ["How can you distinguish phishing from pressure to pay quickly?", "Phishing uses deception, such as a fake sign-in page, to obtain information. Pressure to pay quickly can be part of a payment scam and gives you a reason to verify the offer."]
+  ],
+  prompts:[
+   "Choose an everyday activity, such as buying clothes online. Who has to work, and where, to make it possible? Whose work is easiest to overlook?",
+   "Two people have the same internet access. One finds trustworthy support online much more often. What differences in their situations could explain that?",
+   "Who can do most to reduce fraud on a listings platform? Compare what users, the platform and public institutions can do.",
+   "What data could show whether new platform rules reduce harm? Which user experiences might these data miss?"
+  ]
+ }
+};
+
 const labels = {
  pl: {
   skip:"Przejdź do przypadku", course:"Globalne procesy społeczne · I rok", heading:"Laboratorium przypadków", intro:"Wybierzcie sytuację, podejmijcie decyzję i sprawdźcie, jak to, co dzieje się w jednym miejscu, wpływa na ludzi i instytucje gdzie indziej.",
@@ -1627,6 +1699,29 @@ function itemList(id, texts) {
  }));
 }
 
+function renderWarmup() {
+ const warmup = warmupCopy[lang];
+ const texts = {
+  "warmup-title":warmup.title, "warmup-intro":warmup.intro, "warmup-theory":warmup.theory,
+  "warmup-check":warmup.check, "warmup-discussion":warmup.discussion,
+  "warmup-discussion-intro":warmup.discussionIntro, "warmup-next":warmup.next
+ };
+ Object.entries(texts).forEach(([id, value]) => put(id, value));
+ itemList("warmup-prompts", warmup.prompts);
+ byId("warmup-questions").replaceChildren(...warmup.questions.map(([question, answer]) => {
+  const item = document.createElement("li");
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  const explanation = document.createElement("p");
+  details.className = "warmup-answer";
+  summary.textContent = warmup.answer;
+  explanation.textContent = answer;
+  details.append(summary, explanation);
+  item.append(question, details);
+  return item;
+ }));
+}
+
 function activate(item, focus = true) {
  if (item !== current) {
   byId("debrief-box").open = false;
@@ -1728,8 +1823,10 @@ byId("skip").addEventListener("click", event => {
  event.preventDefault();
  byId(cyberMode ? "cy-title" : "case-title").focus();
 });
+byId("warmup-next").addEventListener("click", () => byId("case-label").focus());
 languageButtons.forEach(button => button.addEventListener("click", () => {
  lang = button.dataset.lang;
+ renderWarmup();
  render();
 }));
 byId("cy-open").addEventListener("click", () => {
@@ -1761,6 +1858,7 @@ byId("download").addEventListener("click", () => {
  text.push(t.notes, entry().notes || "");
  downloadText("case-lab-" + current.id + "-" + lang + ".txt", text.join("\r\n"));
 });
+renderWarmup();
 render();
 </script>
 </body>
