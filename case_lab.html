@@ -37,6 +37,14 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
 @media print{.cy-setup,.cy-tabs,.cy-stage .actions{display:none}}
 .cy-study-group{margin-top:15px}.cy-study-group h4{margin:0 0 7px;font-size:1rem}.cy-study-group dl{margin:0;display:grid;gap:7px}.cy-study-card{padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#fff}.cy-study-card dt{font-weight:740;color:var(--green)}.cy-study-card dd{margin:2px 0 0}.cy-reading-intro{margin-top:6px}.cy-footnotes{color:var(--green);font-size:.81rem;font-weight:700;white-space:nowrap}.cy-footnotes a+a{margin-left:4px}.cy-origin{margin:8px 0 13px;font-size:.87rem;background:#fff}.cy-references li{scroll-margin-top:18px;overflow-wrap:anywhere}.cy-code-guide{padding-left:22px}.cy-range select{min-width:58px}.cy-weight-label{font-size:.93rem}.cy-practice{margin:11px 0;font-size:.96rem}
 .cy-stage .case-workshop-content{padding-top:9px}.case-chart{margin:12px 0;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}.case-chart figcaption{font-size:.84rem;color:var(--muted);margin-bottom:5px}.case-chart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin:8px 0}.case-chart-track{grid-column:1/-1;background:#e3ebe5;height:10px;border-radius:5px;overflow:hidden}.case-chart-track span{display:block;height:100%;background:var(--green)}
+ .cy-summary{background:#fff;border:1px solid var(--line);border-radius:8px;margin:17px 0 22px;padding:clamp(12px,2.4vw,23px)}
+ .cy-summary h4{margin:0 0 6px;font-size:1.24rem;line-height:1.3}
+ .cy-summary h5{margin:0;font-size:1.03rem;line-height:1.35;color:var(--green)}
+ .cy-summary-part{padding-top:13px;margin-top:15px;border-top:1px solid var(--line)}
+ .cy-summary-part p{margin:8px 0 0;max-width:76ch}
+ .cy-summary-part .cy-summary-pages{margin:3px 0 0;color:var(--muted);font-size:.84rem}
+ .cy-summary-prompt{margin-top:16px;padding:10px 12px;border-radius:6px;background:var(--soft)}
+ .cy-summary-prompt ol{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -476,7 +484,7 @@ const cyberCopy = {
   instructions:[
    "Przeczytajcie historię i wybierzcie z menu zadania wskazane przez prowadzącą. Możecie zacząć od dowolnego.",
    "Jeśli w wybranym zadaniu jest cytat z artykułu, przeczytajcie go i wykorzystajcie w ćwiczeniu. W zadaniu o zaufaniu wskażcie, co Lina mogła sprawdzić przed przelewem. W zadaniu z wykresem odszukajcie liczby w cytacie i obliczcie brakujące wartości.",
-   "Po wykonaniu zadania kliknijcie „Sprawdź odpowiedź”. Zapiszcie w notatkach jedną rzecz, którą ustaliliście."
+   "Kliknijcie „Sprawdź odpowiedź”, żeby ocenić wybory. Jeśli zadanie prosi o krótkie uzasadnienie, wpiszcie je pod tabelą i omówcie w grupie. Odpowiedzi pisemne znajdziecie w pobranych notatkach."
   ],
   levels:["Zadania prostsze","Zadania trudniejsze"],
   progress:"Zaliczone zadania", steps:["Zaufanie online","Przepływy między krajami","Wykres z artykułu","Bezpieczna reakcja","Python i dane","AI i sprawdzanie wyników"],
@@ -521,7 +529,7 @@ const cyberCopy = {
   instructions:[
    "Read the story and choose the tasks assigned by your instructor. You can start with any of them.",
    "If a task includes a passage from the article, read it and use it in the exercise. In the trust task, identify what Lina could have checked before paying. In the chart task, find the figures in the passage and calculate the missing values.",
-   "After finishing a task, click ‘Check answer’. Note one thing you learned."
+   "Click ‘Check answer’ to check your selections. If a task asks for a short written response, enter it below the table and discuss it as a group. Your written answers are included in the downloaded notes."
   ],
   levels:["Easier tasks","More challenging tasks"],
   progress:"Tasks completed", steps:["Online trust","Cross-border flows","A chart from the article","Responding safely","Python and data","AI and verification"],
@@ -579,8 +587,490 @@ const cyberReferences = [
  {name:"CERT Polska · Phishing: jak rozpoznać oszustwo i nie dać się nabrać", url:"https://wiedza.cert.pl/bezpieczenstwo-osobiste/rozpoznanie-phishingu/"},
  {name:"CERT Polska · Uwierzytelnianie wieloskładnikowe (MFA)", url:"https://wiedza.cert.pl/odpornosc-infrastruktury/bezpieczenstwo-webowe/mfa/"},
  {name:"CERT Polska · Bezpieczne zakupy online", url:"https://wiedza.cert.pl/bezpieczenstwo-osobiste/bezpieczne-zakupy-online/"},
- {name:"Python 3 Tutorial · More Control Flow Tools", url:"https://docs.python.org/3/tutorial/controlflow.html"}
+ {name:"Python 3 Tutorial · More Control Flow Tools", url:"https://docs.python.org/3/tutorial/controlflow.html"},
+ {"name": "NIST SP 800-63B-4 · Authentication and Authenticator Management", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"},
+ {"name": "Chromium Blog · An Update on the Lock Icon", "url": "https://blog.chromium.org/2023/05/an-update-on-lock-icon.html"},
+ {"name": "CERT Polska · Zgłaszanie incydentów / Reporting incidents", "url": "https://cert.pl/kontakt/"},
+ {"name": "FTC · Avoiding Rental Listing Scams", "url": "https://consumer.ftc.gov/consumer-alerts/2024/07/avoiding-rental-listing-scams"},
+ {"name": "CISA · Secure Our World: Four Easy Ways to Stay Safe Online", "url": "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf"},
+ {"name": "CISA · Cybersecurity Incident and Vulnerability Response Playbooks", "url": "https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Incident_Vulnerability_Response_Playbooks_508C.pdf"}
 ];
+
+const cyberLongReading = {
+ "pl": {
+  "title": "Jak powstaje iluzja wiarygodności w sieci?",
+  "intro": "Rozszerzone streszczenie artykułu Bereniki Dyczek, Darii Piechocińskiej i Bartłomieja Wieczorka. Numery stron odsyłają do oryginału. Pytania o Linę odnoszą się do fikcyjnego przypadku przygotowanego na zajęcia.",
+  "sections": [
+   [
+    "To, co widzimy na ekranie, i to, na czym możemy polegać",
+    "s. 237–238, 244–245",
+    [
+     "Autorzy zaczynają od pytania o to, gdzie w cyberprzestrzeni zaciera się granica między rzeczywistością a iluzją. Wirtualność pozwala nam kontaktować się z innymi ludźmi, korzystać z usług i podejmować decyzje na odległość. Jednocześnie część tego, co wiemy o sytuacji, pochodzi z przedstawienia widocznego na ekranie. Realistyczny obraz może wywołać zaufanie, choć sam w sobie daje niewiele informacji o tym, kto za nim stoi lub czy jego deklaracje są prawdziwe.",
+     "Stąd różnica między wrażeniem wiarygodności a podstawą do zaufania. Zdjęcie w ogłoszeniu może przedstawiać istniejący pokój. Żeby zaufać ofercie wynajmu, potrzebujemy jeszcze informacji o związku ogłoszeniodawcy z tym pokojem. W sprawie Liny przydatne byłoby potwierdzenie, do którego można dotrzeć niezależnie od osoby proszącej o zaliczkę."
+    ]
+   ],
+   [
+    "Globalna wioska i granice państw",
+    "s. 237–238, 240–241",
+    [
+     "Artykuł odwołuje się do idei globalnej wioski Marshalla McLuhana. Szybki obieg informacji pozwala ludziom kontaktować się mimo odległości. W jednym miejscu można szukać mieszkania w innym kraju, zapoznać się z ofertą i zapłacić. Nadal jednak uczestnicy korzystają z instytucji funkcjonujących w różnych porządkach społecznych i prawnych.",
+     "W ćwiczeniu Lina czyta ogłoszenie w Portugalii, pokój znajduje się w Polsce, a pieniądze trafiają na rachunek w trzecim kraju. Przed przeprowadzką może zatem działać na odległość. Gdy pojawia się problem, żadna z instytucji, z którymi ma kontakt, nie widzi automatycznie całej sytuacji. To pomaga zrozumieć, dlaczego proste z perspektywy użytkownika działanie może wymagać współpracy kilku podmiotów."
+    ]
+   ],
+   [
+    "Socjotechnika jako problem społeczny",
+    "s. 243–245",
+    [
+     "Autorzy zwracają uwagę na sytuacje, w których człowiek sam podejmuje działanie na podstawie fałszywego obrazu sytuacji. Może na przykład przekazać pieniądze, wierząc, że opłaca usługę, której w rzeczywistości nie otrzyma. Socjotechnika w tym ujęciu wykorzystuje zaufanie do drugiej osoby i wpływa na sposób, w jaki odbiorca rozumie sytuację.",
+     "Analizując decyzję, warto odtworzyć informacje dostępne przed jej podjęciem. Lina potrzebuje pokoju przed przyjazdem, część ofert czyta w tłumaczeniu i ma ograniczone możliwości obejrzenia mieszkania. W tych warunkach ważne są pytania o dostęp do wiarygodnych źródeł i osób, które mogłyby pomóc. Tę samą ofertę będzie łatwiej ocenić komuś, kto zna lokalny rynek i ma zaufany kontakt we Wrocławiu."
+    ]
+   ],
+   [
+    "Normy społeczne, dane i weryfikacja",
+    "s. 238–240, 245",
+    [
+     "Artykuł pokazuje, że wraz z rozwojem internetu użytkownicy tworzyli zasady wspólnego działania. Przykładem jest netykieta, czyli obyczaje dotyczące zachowania w sieci. Współczesną ilustracją tej idei w naszym ćwiczeniu może być wymóg, by w grupie mieszkaniowej oferty bez potwierdzenia oznaczać jako niezweryfikowane. Taka reguła wpływa na to, jakie informacje odbiorcy dostają przed podjęciem decyzji.",
+     "Autorzy przytaczają też dane o korzystaniu z internetu przez gospodarstwa domowe. W 2014 r. było to 81% w UE i 75% w Polsce. Od 2008 r. odsetki wzrosły odpowiednio o 21 i 27 punktów procentowych. Dane pokazują, jak upowszechniało się korzystanie z internetu. Pytanie o częstość oszustw wymaga osobnego źródła danych. Wykres w zadaniu pozwala odtworzyć wartości z 2008 r. i poćwiczyć tę różnicę w interpretacji."
+    ]
+   ],
+   [
+    "Dlaczego potrzeba różnych perspektyw",
+    "s. 238–240, 246",
+    [
+     "W zakończeniu autorzy kładą nacisk na współpracę różnych dyscyplin. Informatyka pomaga zrozumieć, jakie ślady pozostają w systemach. Analiza danych może pokazać powtarzalność zdarzeń. Socjologia pomaga wyjaśnić zaufanie, reguły grup i różnice w dostępie do wsparcia. Perspektywa prawna dotyczy odpowiedzialności i tego, jakie działania mogą podejmować instytucje.",
+     "W Sprawie Liny bank dysponuje informacjami o płatności, platforma może sprawdzić zgłoszenie dotyczące ogłoszenia, a uczelnia może wesprzeć studentkę w poszukiwaniu mieszkania. Każdy podmiot odpowiada na inną część problemu. Ta różnica jest ważna też przed oszustwem: zajęcia można zacząć od pytania, jak uczelnia lub platforma mogłaby ułatwić niezależną weryfikację ofert."
+    ]
+   ]
+  ],
+  "promptTitle": "Przed rozwiązaniem zadań",
+  "prompts": [
+   "Która informacja w historii Liny tylko sprawia wrażenie wiarygodnej, a którą można potwierdzić niezależnie?",
+   "Które elementy sprawy przekraczają granice państw?",
+   "Jaką informację ma bank, jaką platforma, a czego może dowiedzieć się uczelnia?"
+  ]
+ },
+ "en": {
+  "title": "How does an online claim come to look credible?",
+  "intro": "An extended summary of the article by Berenika Dyczek, Daria Piechocińska and Bartłomiej Wieczorek. Page numbers refer to the Polish original. Questions about Lina refer to a fictional classroom case.",
+  "sections": [
+   [
+    "What we see on a screen and what we can rely on",
+    "pp. 237–238, 244–245",
+    [
+     "The authors start by asking where the line between reality and illusion blurs in cyberspace. Digital environments let us contact people, use services and make decisions from a distance. Much of what we know about a situation comes from how it appears on a screen. A realistic representation can feel trustworthy while providing little information about the person behind it or whether their claims are true.",
+     "This distinction matters when deciding whether to rely on a claim. A photograph in a listing may show a room that exists. To trust the rental offer, we also need information about the advertiser’s connection to the room. In Lina’s case, useful evidence would come from a source she could reach independently of the person requesting a deposit."
+    ]
+   ],
+   [
+    "The global village and national borders",
+    "pp. 237–238, 240–241",
+    [
+     "The article draws on Marshall McLuhan’s idea of the global village. Information can travel quickly enough for people to interact across great distances. Someone can search for housing abroad, view an offer and pay from home. The people and organisations involved may still operate under different social expectations and legal arrangements.",
+     "In the exercise, Lina reads the listing in Portugal, the room is in Poland and the payment goes to an account in a third country. This lets her act before travelling. Once a problem arises, each organisation she contacts has access to a different part of the story. A simple action from the user’s perspective can therefore require several organisations to work together."
+    ]
+   ],
+   [
+    "Social engineering as a social problem",
+    "pp. 243–245",
+    [
+     "The authors draw attention to situations in which a person takes an action based on a misleading picture of what is happening. They may send money believing they are paying for a service that will never arrive. In this account, social engineering uses interpersonal trust to shape how someone understands the situation.",
+     "To analyse the decision, reconstruct what information was available at the time. Lina needs a room before travelling, reads some listings in translation and has limited opportunities to see the flat in person. These circumstances make access to reliable information and local help especially important. A student who knows the local rental market and has a trusted contact in Wrocław would have more ways to verify the same offer."
+    ]
+   ],
+   [
+    "Social rules, data and verification",
+    "pp. 238–240, 245",
+    [
+     "The article shows how users developed rules of conduct as internet use expanded. Netiquette is one example. In the exercise, a housing group could apply a similar idea by marking offers as unverified when supporting evidence is missing. This changes what readers can know about an offer before making a decision.",
+     "The authors also cite figures on household internet use. In 2014, 81% of households in the EU and 75% in Poland used the internet. This was an increase of 21 and 27 percentage points, respectively, compared with 2008. These figures show how internet use spread. Measuring how often scams occur requires a separate source of data. The chart exercise asks you to reconstruct the 2008 values and practise interpreting what the figures measure."
+    ]
+   ],
+   [
+    "Why several perspectives are needed",
+    "pp. 238–240, 246",
+    [
+     "The conclusion calls for collaboration across disciplines. Computing can help explain what traces an event leaves in a system. Data analysis can reveal patterns across incidents. Sociology can explain trust, group rules and differences in access to support. A legal perspective considers accountability and the actions institutions can take.",
+     "In Lina’s case, the bank has information about the payment, the platform can review a report about the listing and the university can help her look for housing. Each organisation addresses a different part of the problem. The same applies to prevention: ask how a university or platform could make independent verification easier before a student pays."
+    ]
+   ]
+  ],
+  "promptTitle": "Before working on the case",
+  "prompts": [
+   "Which detail in Lina’s story merely looks credible, and which claim could be confirmed independently?",
+   "Which parts of the case cross national borders?",
+   "What information would the bank have, what might the platform see, and what could the university find out?"
+  ]
+ }
+};
+
+const cyberPractice = {
+ "pl": {
+  "conceptTitle": "Jak działają zabezpieczenia",
+  "sourceLabel": "Poradniki i standardy",
+  "writingLabel": "Odpowiedź własna",
+  "writingHelp": "Sprawdzenie ocenia wybory w tabeli. Odpowiedź własną omówcie w grupie.",
+  "sourceNote": "Źródła pojęć. Sytuację i pytania przygotowano do ćwiczenia.",
+  "concepts": [
+   [
+    "Uwierzytelnianie i uprawnienia",
+    "Uwierzytelnianie sprawdza, czy jesteś osobą uprawnioną do użycia konta. Autoryzacja określa, co wolno Ci zrobić po zalogowaniu. Lina może czytać ogłoszenia, a moderatorka może je usuwać.",
+    [
+     11
+    ]
+   ],
+   [
+    "Unikalne hasła i menedżer haseł",
+    "Osobne, długie hasło dla każdej usługi ogranicza skutki ujawnienia jednego hasła. Menedżer haseł może generować i przechowywać te hasła.",
+    [
+     15
+    ]
+   ],
+   [
+    "Kod jednorazowy i klucz dostępu (passkey)",
+    "Kod jednorazowy można wpisać także na fałszywej stronie. Klucz dostępu działa dla właściwego serwisu i jest odporny na typowe wyłudzanie danych na fałszywych stronach logowania.",
+    [
+     11
+    ]
+   ],
+   [
+    "Domena, adres strony i HTTPS",
+    "Domena wskazuje, z jakim serwisem łączy się przeglądarka, a ścieżka w adresie wskazuje miejsce w serwisie. HTTPS zabezpiecza połączenie z podaną domeną. Osoba prowadząca fałszywą stronę również może używać HTTPS.",
+    [
+     12
+    ]
+   ],
+   [
+    "Podszywanie się i niezależna weryfikacja",
+    "Podszywanie się polega na podawaniu się za inną osobę lub instytucję. Lina może porównać adres i nazwę wynajmującego z informacjami znalezionymi samodzielnie i skontaktować się z administracją przez jej oficjalną stronę.",
+    [
+     14
+    ]
+   ],
+   [
+    "Aktualizacje bezpieczeństwa",
+    "Aktualizacje mogą usuwać znane słabości programu. Włączenie automatycznych aktualizacji pomaga instalować poprawki, gdy są dostępne.",
+    [
+     15
+    ]
+   ],
+   [
+    "Przejęcie konta",
+    "Do przejęcia dochodzi, gdy ktoś uzyskuje nieuprawnioną kontrolę nad kontem. Może wtedy np. pisać do znajomych z prawdziwego profilu Liny, co sprawia, że odbiorcy traktują wiadomości jako wiarygodne.",
+    [
+     11
+    ]
+   ],
+   [
+    "Ograniczenie skutków i odzyskanie dostępu",
+    "Ograniczenie skutków zatrzymuje dalsze szkody, np. przez zakończenie obcych sesji po odzyskaniu kontroli nad kontem. Odzyskanie dostępu przywraca bezpieczne korzystanie z usługi.",
+    [
+     16
+    ]
+   ],
+   [
+    "Zabezpieczanie śladów zdarzenia",
+    "Zachowaj informacje potrzebne do ustalenia przebiegu zdarzenia, np. czas, treść wiadomości i potwierdzenie płatności. Udostępniaj odpowiedni zakres właściwemu odbiorcy i pomijaj hasła oraz kody logowania.",
+    [
+     16
+    ]
+   ],
+   [
+    "Zgłaszanie incydentu",
+    "Zgłoszenie pozwala właściwej instytucji zbadać zdarzenie. Platforma może sprawdzić ogłoszenie, a podejrzaną stronę lub wiadomość można zgłosić do CERT Polska.",
+    [
+     13
+    ]
+   ]
+  ],
+  "tasks": [
+   [
+    "Rozpoznaj sygnały",
+    "Lina dostaje trzy wiadomości. Wybierz, co dzieje się w każdej z nich.",
+    [
+     "Wiadomość 1 · „Pokój czeka do 16.00. Wyślij zaliczkę, a potem umówimy oglądanie”.",
+     "Wiadomość 2 · „Portal zweryfikuje Twój profil. Zaloguj się do poczty na stronie podanej w wiadomości”.",
+     "Wiadomość 3 · Lina samodzielnie znajduje stronę uczelni i potwierdza w biurze, że adres należy do akademika."
+    ],
+    [
+     "Niezależna weryfikacja",
+     "Podejrzenie phishingu",
+     "Presja na płatność"
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    "Pierwsza wiadomość wywiera presję na wpłatę. Druga może prowadzić do wyłudzenia danych logowania. W trzeciej Lina sama wybiera źródło potwierdzenia.",
+    "Wskaż po jednym szczególe z pierwszych dwóch wiadomości, który uzasadnia Twój wybór.",
+    [
+     7,
+     14
+    ]
+   ],
+   [
+    "Rozpoznaj szkodę",
+    "Dopasuj zdarzenia do trzech właściwości z modelu CIA.",
+    [
+     "Obca osoba przeczytała prywatne wiadomości Liny.",
+     "Ktoś zmienił numer konta w uzgodnionym dokumencie.",
+     "Awaria odcięła studentom dostęp do portalu, kiedy trwał nabór do akademika."
+    ],
+    [
+     "Integralność",
+     "Dostępność",
+     "Poufność"
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    "Odczyt prywatnych wiadomości dotyczy poufności. Zmiana numeru konta narusza integralność. Awaria ogranicza dostępność.",
+    "Podaj po jednym działaniu, które mogłoby zapobiec pierwszej albo drugiej szkodzie.",
+    [
+     5
+    ]
+   ],
+   [
+    "Oceń zabezpieczenia",
+    "Lina przygotowuje się do wyjazdu. Dla każdej sytuacji wybierz działanie, które najbardziej bezpośrednio ogranicza wskazane ryzyko.",
+    [
+     "Lina używa tego samego hasła do poczty i portalu mieszkaniowego.",
+     "Lina chce ograniczyć ryzyko zalogowania się na stronie podszywającej się pod jej pocztę. Dostawca obsługuje klucze dostępu.",
+     "Strona z ogłoszeniem ma HTTPS. Lina chce sprawdzić, czy rozmówca może wynająć pokój."
+    ],
+    [
+     "Zweryfikować ofertę przez niezależny kontakt",
+     "Włączyć logowanie kluczem dostępu",
+     "Ustawić osobne hasła dla obu kont"
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    "Każde zabezpieczenie odpowiada na inny problem. Osobne hasła ograniczają skutki ponownego użycia hasła. Klucz dostępu chroni logowanie przed podstawioną stroną, a niezależne potwierdzenie służy sprawdzeniu oferty.",
+    "Wyjaśnij w dwóch zdaniach, dlaczego chronione konto i wiarygodna oferta wymagają dwóch różnych działań.",
+    [
+     11,
+     12,
+     14,
+     15
+    ]
+   ],
+   [
+    "Zaplanuj reakcję",
+    "W alternatywnym wariancie Lina wpisała hasło do poczty na fałszywej stronie i wysłała zaliczkę. Przypisz cel do każdego działania. Działania wobec banku i odzyskiwanie konta mogą odbywać się równolegle.",
+    [
+     "Lina kontaktuje się z bankiem przez znany jej kanał i informuje o przelewie.",
+     "Lina korzysta z oficjalnej procedury dostawcy poczty, ustanawia nowe hasło i sprawdza aktywne sesje.",
+     "Lina zachowuje treść wiadomości i szczegóły przelewu, a platformie zgłasza fałszywe ogłoszenie."
+    ],
+    [
+     "Zabezpieczenie konta",
+     "Zabezpieczenie śladów i zgłoszenie oferty",
+     "Reakcja na stratę finansową"
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    "Bank zajmuje się płatnością, dostawca poczty pomaga przywrócić kontrolę nad kontem, a platforma może sprawdzić ogłoszenie. Dokumentacja przydaje się podczas zgłaszania zdarzenia.",
+    "Napisz krótkie zgłoszenie dla administratora platformy. Podaj, co się stało, kiedy i o jakie działanie prosisz. Użyj tylko fikcyjnych danych ze sprawy.",
+    [
+     9,
+     13,
+     16
+    ]
+   ]
+  ]
+ },
+ "en": {
+  "conceptTitle": "How safeguards work",
+  "sourceLabel": "Guidance and standards",
+  "writingLabel": "Your written answer",
+  "writingHelp": "The check marks your table selections. Discuss your written answer with your group.",
+  "sourceNote": "Sources for the concepts. The scenario and questions were written for this exercise.",
+  "concepts": [
+   [
+    "Authentication and authorisation",
+    "Authentication checks whether you can prove control of an account. Authorisation determines what that account can do. Lina can read listings, while a moderator can remove them.",
+    [
+     11
+    ]
+   ],
+   [
+    "Unique passwords and password managers",
+    "Using a different long password for each service limits the damage if one password is exposed. A password manager can generate and store those passwords.",
+    [
+     15
+    ]
+   ],
+   [
+    "One-time codes and passkeys",
+    "A person can enter a one-time code on an impostor website. A passkey is bound to the legitimate service and resists typical phishing through fake sign-in pages.",
+    [
+     11
+    ]
+   ],
+   [
+    "Domains, URLs and HTTPS",
+    "The domain tells you which service the browser is connecting to, and the URL path points to a location within it. HTTPS protects the connection to the stated domain. Someone running a fake website can also use HTTPS.",
+    [
+     12
+    ]
+   ],
+   [
+    "Impersonation and independent verification",
+    "Impersonation means claiming to be another person or organisation. Lina can compare the address and advertiser’s name with independently sourced information and contact the property manager through its official site.",
+    [
+     14
+    ]
+   ],
+   [
+    "Security updates",
+    "Updates can fix known weaknesses in software. Enabling automatic updates helps install fixes when they become available.",
+    [
+     15
+    ]
+   ],
+   [
+    "Account takeover",
+    "An account takeover happens when someone gains unauthorised control of an account. They could message friends from Lina’s genuine profile, making the messages look more trustworthy to recipients.",
+    [
+     11
+    ]
+   ],
+   [
+    "Containment and recovery",
+    "Containment limits further harm, for example by signing out unfamiliar sessions after regaining control of an account. Recovery restores safe use of the service.",
+    [
+     16
+    ]
+   ],
+   [
+    "Preserving evidence of an incident",
+    "Keep information that helps reconstruct what happened, such as the time, the message and a payment receipt. Share only relevant information with the appropriate recipient and leave out passwords and sign-in codes.",
+    [
+     16
+    ]
+   ],
+   [
+    "Reporting an incident",
+    "A report allows the relevant organisation to investigate what happened. The platform can review the listing, and you can report a suspicious site or message to CERT Polska.",
+    [
+     13
+    ]
+   ]
+  ],
+  "tasks": [
+   [
+    "Spot the warning signs",
+    "Lina encounters three messages or contacts. Decide what is happening in each one.",
+    [
+     "Message 1 · “The room is available until 4 pm. Send the deposit and then we will arrange a viewing.”",
+     "Message 2 · “The platform will verify your profile. Sign in to your email using the page in this message.”",
+     "Contact 3 · Lina finds the university website herself and checks with its office that the address belongs to a residence hall."
+    ],
+    [
+     "Independent verification",
+     "Suspected phishing",
+     "Pressure to pay"
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    "The first message presses for a payment. The second may try to capture sign-in details. In the third, Lina independently chooses a source to verify the information.",
+    "Quote one clue from each of the first two messages that supports your answer.",
+    [
+     7,
+     14
+    ]
+   ],
+   [
+    "Identify the harm",
+    "Match each event to one property from the CIA model.",
+    [
+     "A stranger read Lina’s private messages.",
+     "Someone changed the account number in an agreed document.",
+     "An outage kept students from the housing portal during the application period."
+    ],
+    [
+     "Integrity",
+     "Availability",
+     "Confidentiality"
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    "Reading private messages affects confidentiality. Changing the account number compromises integrity. The outage reduces availability.",
+    "Suggest one measure that could prevent either the first or the second harm.",
+    [
+     5
+    ]
+   ],
+   [
+    "Evaluate safeguards",
+    "Lina is preparing to travel. Choose the measure that most directly addresses the risk in each situation.",
+    [
+     "Lina uses the same password for email and the housing portal.",
+     "Lina wants to avoid signing in on a site that impersonates her email provider. The provider supports passkeys.",
+     "The listing page uses HTTPS. Lina wants to check whether the person contacting her can rent out the room."
+    ],
+    [
+     "Verify the listing through an independent contact",
+     "Enable passkey sign-in",
+     "Set a different password for each account"
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    "Each measure addresses a different problem. Unique passwords limit harm from password reuse. A passkey helps protect sign-in from impostor sites. Independent confirmation helps establish whether a listing is genuine.",
+    "In two sentences, explain why securing an account and verifying a listing require different actions.",
+    [
+     11,
+     12,
+     14,
+     15
+    ]
+   ],
+   [
+    "Plan an incident response",
+    "In an alternative scenario Lina enters her email password on a fake page and sends the deposit. Match each action to its purpose. Contacting the bank and recovering the account can happen in parallel.",
+    [
+     "Lina contacts her bank through a known channel and reports the transfer.",
+     "Lina follows her email provider’s official recovery process, sets a new password and reviews active sessions.",
+     "Lina keeps the message and transfer details, and reports the fake listing to the platform."
+    ],
+    [
+     "Secure the account",
+     "Preserve evidence and report the listing",
+     "Respond to the financial loss"
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    "The bank handles the payment, the email provider helps restore control of the account, and the platform can investigate the listing. Records help when reporting the incident.",
+    "Write a short report for the platform administrator. Include what happened, when it happened and what you want the platform to do. Use only fictional details from the case.",
+    [
+     9,
+     13,
+     16
+    ]
+   ]
+  ]
+ }
+};
 
 const cyberTheory = {
  pl: {
@@ -667,8 +1157,8 @@ const cyberTheory = {
 </script>
 <script>
 function createCyberLab(root, state, save) {
- const correct = [[2], [1, 2, 0], [0, 2], [1, 2, 0], [1], [0]];
- const taskGroups = [[0, 1, 3], [2, 4, 5]];
+ const correct = [[2], [1, 2, 0], [0, 2], [1, 2, 0], [1], [0], ...cyberPractice.pl.tasks.map(task => task[4])];
+ const taskGroups = [[0, 6, 7, 1, 3], [2, 8, 9, 4, 5]];
  const taskOrder = taskGroups.flat();
  const chartOptions = [[60, 54, 81], [75, 52, 48]];
  const escape = value => String(value).replace(/[&<>"']/g, char => ({
@@ -686,6 +1176,8 @@ function createCyberLab(root, state, save) {
  let lang = "pl";
  let t = cyberCopy[lang];
  let reading = cyberTheory[lang];
+ let practice = cyberPractice[lang];
+ const taskTitle = index => t.steps[index] ?? practice.tasks[index - t.steps.length][0];
 
  function citations(numbers) {
   return '<span class="cy-footnotes"> ' + numbers.map(number =>
@@ -702,13 +1194,35 @@ function createCyberLab(root, state, save) {
   return '<details class="cy-references" id="cy-references"><summary>' + escape(reading.book) + '</summary><ol>' + items + '</ol></details>';
  }
 
+ function articleSummary() {
+  const summary = cyberLongReading[lang];
+  const sections = summary.sections.map(([title, pages, paragraphs]) =>
+   '<section class="cy-summary-part"><h5>' + escape(title) + '</h5><p class="cy-summary-pages">' +
+   escape(pages) + citations([1]) + '</p>' + escList(paragraphs, "p") + '</section>').join("");
+  return '<section class="cy-summary" aria-labelledby="cy-summary-title"><h4 id="cy-summary-title">' +
+   escape(summary.title) + '</h4><p>' + escape(summary.intro) + '</p>' + sections +
+   '<section class="cy-summary-prompt"><h5>' + escape(summary.promptTitle) + '</h5><ol>' +
+   escList(summary.prompts) + '</ol></section></section>';
+ }
+
  function theoryPanel() {
-  const groups = reading.groups.map(([name, terms]) => '<div class="cy-study-group"><h4>' + escape(name) + '</h4><dl>' +
+  const groups = [...reading.groups, [practice.conceptTitle, practice.concepts]].map(([name, terms]) => '<div class="cy-study-group"><h4>' + escape(name) + '</h4><dl>' +
    terms.map(([term, definition, refs]) => '<div class="cy-study-card"><dt>' + escape(term) + '</dt><dd>' +
     escape(definition) + citations(refs) + '</dd></div>').join("") + '</dl></div>').join("");
   return '<h3 id="cy-stage-title" tabindex="-1">' + escape(reading.title) + '</h3><p class="cy-reading-intro">' +
-   escape(reading.intro) + '</p>' + groups + '<div class="actions"><button type="button" class="btn primary" data-step="0">' +
+   escape(reading.intro) + '</p>' + articleSummary() + groups + '<div class="actions"><button type="button" class="btn primary" data-step="0">' +
    escape(reading.start) + '</button></div>';
+ }
+
+ function practiceExercise(task) {
+  const [, , situations, choices, , , writing] = task;
+  const rows = situations.map((situation, index) => '<div><p>' + escape(situation) + '</p>' +
+   options(choices, index, situation) + '</div>').join("");
+  return '<div class="cy-matches">' + rows + '</div><div class="cy-summary-prompt">' +
+   '<label for="cy-written-answer"><strong>' + escape(practice.writingLabel) + '</strong> · ' + escape(writing) +
+   '</label><textarea id="cy-written-answer" class="cy-prompt" rows="3" aria-describedby="cy-writing-help">' +
+   escape(state.writtenAnswers?.[step] ?? "") + '</textarea><p class="privacy" id="cy-writing-help">' +
+   escape(practice.writingHelp) + '</p></div>';
  }
 
 
@@ -821,10 +1335,12 @@ function createCyberLab(root, state, save) {
  }
 
  function exportNotes() {
-  const tasks = taskOrder.filter(index => passed[index]).map(index => "✓ " + t.steps[index]);
+  const tasks = taskOrder.filter(index => passed[index]).map(index => "✓ " + taskTitle(index));
+  const written = taskOrder.filter(index => state.writtenAnswers?.[index]?.trim()).flatMap(index =>
+   ["", taskTitle(index), state.writtenAnswers[index].trim()]);
   const measured = (choiceData[4] || choiceData[5] || state.threshold || state.weight)
    ? "\n" + t.threshold + ": " + threshold + "\n" + reading.weight + ": " + weight : "";
-  const copy = [cyberTitle[lang], "", ...tasks, measured, t.note, state.notes || ""].join("\n");
+  const copy = [cyberTitle[lang], "", ...tasks, measured, ...written, "", t.note, state.notes || ""].join("\n");
   saveFile("lina-case-" + lang + ".txt", copy);
  }
 
@@ -832,7 +1348,8 @@ function createCyberLab(root, state, save) {
   const box = find("#cy-feedback");
   box.hidden = false;
   box.dataset.result = passed[step] ? "correct" : "retry";
-  const details = [t.feedback1[choiceData[0]?.[0]], t.feedback2, t.dataFeedback, t.feedback4, t.pythonFeedback, t.aiFeedback];
+  const details = [t.feedback1[choiceData[0]?.[0]], t.feedback2, t.dataFeedback, t.feedback4, t.pythonFeedback, t.aiFeedback,
+   ...practice.tasks.map(task => task[5])];
   box.textContent = passed[step] ? t.correct + " " + details[step] : t.retry + (step === 0 ? " " + (details[0] || "") : "");
  }
 
@@ -855,7 +1372,7 @@ function createCyberLab(root, state, save) {
 
  function updateProgress() {
   const complete = taskOrder.filter(index => passed[index]).length;
-  find("#cy-progress").textContent = String(complete);
+  find("#cy-progress").textContent = complete + " / " + taskOrder.length;
   root.querySelectorAll(".cy-tabs [data-step]").forEach(button => {
    button.querySelector(".cy-check").textContent = passed[Number(button.dataset.step)] ? "✓" : "";
   });
@@ -865,13 +1382,14 @@ function createCyberLab(root, state, save) {
   lang = language;
   t = cyberCopy[lang];
   reading = cyberTheory[lang];
+  practice = cyberPractice[lang];
   const theoryTab = '<button type="button" class="btn cy-theory-tab" data-theory' +
    (theory ? ' aria-current="step"' : '') + '>' + escape(reading.tab) + '</button>';
   const tabs = taskGroups.map((group, groupIndex) => {
    const titleId = "cy-level-" + groupIndex;
    const buttons = group.map(index =>
     '<button type="button" class="btn" data-step="' + index + '"' + (!theory && index === step ? ' aria-current="step"' : '') +
-    '><span>' + escape(t.steps[index]) + '</span><span class="cy-check" aria-hidden="true"></span></button>').join("");
+    '><span>' + escape(taskTitle(index)) + '</span><span class="cy-check" aria-hidden="true"></span></button>').join("");
    return '<div class="cy-task-group" role="group" aria-labelledby="' + titleId + '"><h3 id="' + titleId + '">' +
     escape(t.levels[groupIndex]) + '</h3><div class="cy-task-buttons">' + buttons + '</div></div>';
   }).join("");
@@ -894,14 +1412,15 @@ function createCyberLab(root, state, save) {
 
  function taskPanel() {
   const nextStep = taskOrder[taskOrder.indexOf(step) + 1];
-  const question = [t.q1,t.q2,t.q3,t.q4,t.q5,t.q6][step];
-  const exercise = [
+  const task = practice.tasks[step - t.steps.length];
+  const question = task?.[1] ?? [t.q1,t.q2,t.q3,t.q4,t.q5,t.q6][step];
+  const exercise = task ? practiceExercise(task) : [
    () => radio(t.evidence), flowMap, () => '<div id="cy-chart-slot">' + drawChart() + '</div>',
    organisationMap, pythonLab, aiLab
   ][step]();
-  const [origin, refs] = reading.origins[step];
-  return '<h3 id="cy-stage-title" tabindex="-1">' + escape(t.steps[step]) + '</h3>' + (step < 4 ? excerpt(step) : '') +
-   '<details class="cy-origin" open><summary>' + escape(reading.origin) + '</summary><p>' +
+  const [origin, refs] = task ? [practice.sourceNote, task[7]] : reading.origins[step];
+  return '<h3 id="cy-stage-title" tabindex="-1">' + escape(taskTitle(step)) + '</h3>' + (step < 4 ? excerpt(step) : '') +
+   '<details class="cy-origin" open><summary>' + escape(task ? practice.sourceLabel : reading.origin) + '</summary><p>' +
    escape(origin) + citations(refs) + '</p></details><p class="cy-task-prompt">' + escape(question) + '</p>' + exercise +
    '<div class="actions"><button type="button" class="btn primary" data-check>' + escape(t.check) + '</button>' +
    (nextStep !== undefined ? '<button class="btn" type="button" data-next>' + escape(t.next) + '</button>' : '') +
@@ -977,6 +1496,10 @@ function createCyberLab(root, state, save) {
  root.addEventListener("input", event => {
   const field = event.target;
   if (field.id === "cy-notes") state.notes = field.value;
+  if (field.id === "cy-written-answer") {
+   state.writtenAnswers ??= {};
+   state.writtenAnswers[step] = field.value;
+  }
   if (field.id === "cy-prompt") {
    state.prompts ??= {};
    state.prompts[lang] = field.value;
