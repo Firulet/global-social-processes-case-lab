@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b2b">
+<title>Global Social Processes | Case Lab</title>
+<style>
+:root{color-scheme:light;--ink:#172b2b;--muted:#536564;--paper:#f5f7f2;--card:#fff;--line:#d6dfd8;--green:#235745;--soft:#e6f0e8;--accent:#eeff9d;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #427b68;outline-offset:4px}h1,h2,h3,p{margin:0}h2,h3{line-height:1.25}h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}button,a{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1190px,calc(100% - 64px));margin-inline:auto}.top{background:var(--ink);color:#fff;border-bottom:1px solid #405251}.top .wrap{display:flex;min-height:68px;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:11px;font-weight:680;line-height:1.2}.brand-mark{display:grid;place-items:center;width:33px;height:33px;border:1px solid #a4beab;border-radius:50%;color:var(--accent);font-size:24px}.languages{display:flex;border:1px solid #70817c;border-radius:8px;padding:3px;gap:3px}.languages button{min-height:34px;min-width:42px;border:0;border-radius:5px;background:none;color:#fff;font-size:14px;font-weight:700}.languages button[aria-pressed=true]{background:var(--accent);color:var(--ink)}.languages button:focus-visible,.hero button:focus-visible{outline-color:var(--accent)}
+.hero{background:var(--ink);color:#fff}.hero .wrap{padding-block:49px 54px;display:grid;grid-template-columns:minmax(0,780px) 1fr;align-items:center;gap:34px}.course{font-size:.78rem;font-weight:750;letter-spacing:.115em;text-transform:uppercase;color:#c9e8d2}.hero h1{font-size:clamp(2.65rem,6vw,5.5rem);line-height:1.03;margin:12px 0 17px;max-width:800px}.hero p{max-width:650px;color:#dce6e1;font-size:1.05rem}.hero-art{justify-self:center;width:min(20vw,196px);aspect-ratio:1;border:1px solid #789789;border-radius:50%;position:relative;transform:rotate(-23deg);background:repeating-linear-gradient(0deg,transparent 0 32px,#536f63 32px 33px);overflow:hidden}.hero-art::before,.hero-art::after{content:"";position:absolute;border:1px solid #92aa9d;inset:0 22%;border-radius:50%}.hero-art::after{inset:42% -5%;border-color:#e5fa97}.hero-art i{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);z-index:1;left:33%;top:41%}.hero-art i+i{left:68%;top:54%;width:7px;height:7px}
+.layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:36px;align-items:start;padding-block:32px 56px}.sidebar h2{font:700 1rem/1.3 system-ui;letter-spacing:0;margin:0 0 13px}.case-list{display:grid;gap:7px}.case-button{display:grid;grid-template-columns:32px 1fr;gap:10px;text-align:left;align-items:center;min-height:58px;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);line-height:1.27}.case-button:hover,.choice:hover{border-color:#639581}.case-button[aria-current=true]{background:var(--soft);border-color:#47755f}.case-button strong{display:block;font-size:.91rem}.case-button small{display:block;font-size:.76rem;color:var(--muted);margin-top:3px}.symbol{display:grid;place-items:center;width:32px;height:32px;background:#edf2ec;border-radius:7px;font-size:1.32rem;color:var(--green)}.aside-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.panel{padding:clamp(18px,3.3vw,37px);border:1px solid var(--line);border-radius:16px;background:var(--card)}.kicker{display:inline-block;background:var(--soft);color:var(--green);border-radius:5px;padding:3px 9px;font-size:.78rem;font-weight:750}.case-title{font-size:clamp(2rem,4.2vw,3.5rem);margin:10px 0 12px}.story{font-size:1.1rem;max-width:72ch}.concept{margin-top:19px;padding:11px 14px;background:#f1f5ef;border-left:3px solid #7ba58a;border-radius:0 7px 7px 0}.concept strong{color:var(--green)}.step{margin-top:26px;padding-top:23px;border-top:1px solid var(--line)}.step h3{font-size:1.19rem;margin-bottom:8px}.role{color:var(--muted)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.choice{min-height:59px;background:#fff;color:var(--ink);padding:10px 13px;border:1px solid var(--line);border-radius:8px;text-align:left;display:flex;gap:9px;align-items:center;font-weight:650;line-height:1.35}.choice[aria-pressed=true]{background:var(--soft);border-color:#47755f}.choice::before{content:'';flex:0 0 14px;height:14px;border-radius:50%;border:1px solid #5a796b}.choice[aria-pressed=true]::before{background:#43705c;box-shadow:inset 0 0 0 3px var(--soft)}
+.result{background:#f1f5ef;padding:13px 15px;border-radius:8px;margin-top:12px}.result[hidden]{display:none}.result strong{display:block;color:var(--green)}ol{margin:9px 0 15px;padding-left:23px}li+li{margin-top:6px}label{display:block;font-weight:680;margin:12px 0 6px}textarea{display:block;width:100%;min-height:115px;padding:12px;border:1px solid #a9bcb0;border-radius:8px;resize:vertical;color:var(--ink);background:#fcfdfb}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.btn{min-height:39px;padding:6px 11px;background:#fff;border:1px solid #a9bcb0;border-radius:7px;color:var(--green);font-size:.86rem;font-weight:700}.btn:hover{background:var(--soft)}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover{background:#184635}.status{color:var(--muted);font-size:.86rem}.privacy{color:var(--muted);font-size:.84rem;margin-top:8px}details{margin-top:16px;border:1px solid var(--line);border-radius:8px;padding:10px 13px;background:#fbfcfa}summary{font-weight:700;cursor:pointer;color:var(--green)}details p{margin-top:8px}.teacher{margin-top:18px}.teacher h3{font-size:1rem;margin-top:12px}.teacher ul{margin-bottom:1px;padding-left:23px}.foot{border-top:1px solid var(--line);padding:17px 0;color:var(--muted);font-size:.85rem}.skip{position:absolute;left:15px;top:5px;transform:translateY(-150%);padding:10px;background:#fff;color:var(--ink);z-index:2}.skip:focus{transform:none}
+@media(max-width:790px){.wrap{width:calc(100% - 34px)}.layout{gap:17px;grid-template-columns:minmax(166px,29%) minmax(0,1fr)}.hero .wrap{padding-block:34px 39px}.hero-art{width:18vw}.choices{grid-template-columns:1fr}}
+@media(max-width:570px){.wrap{width:calc(100% - 28px)}.layout{grid-template-columns:1fr;padding-block:20px 35px}.hero .wrap{grid-template-columns:1fr;padding-block:28px 33px}.hero-art{display:none}.case-list{grid-template-columns:1fr 1fr}.case-button{grid-template-columns:1fr}.case-button .symbol{display:none}.brand{font-size:.86rem}.top .wrap{min-height:58px}.panel{border-radius:11px}.story{font-size:1rem}}
+@media print{.languages,.sidebar,.hero-art,.actions,.privacy,.teacher,.skip{display:none}.hero,.top{color:#172b2b;background:#fff;border:0}.course,.hero p{color:#172b2b}.hero .wrap{padding:8px 0;display:block}.hero h1{font-size:25pt}.layout{display:block;padding:0}.panel{padding:12px;border:0}.wrap{width:100%}textarea{min-height:100px}}
+[hidden]{display:none!important}
+.cy-entry{margin-bottom:10px;background:#dbe9de;border-color:#87a995}.cy-entry .symbol{background:#235745;color:#fff}.cy-entry[aria-current=true]{background:#d4e5d7;border:2px solid #47755f;padding:9px}
+.cy-setting{display:grid;gap:9px;margin-top:12px;color:var(--muted);max-width:72ch}.cy-instructions{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--soft)}.cy-instructions h3{font-size:1rem}.cy-instructions ol{margin:6px 0 0} .cy-setup{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin:13px 0 10px;font-size:.88rem;color:var(--muted)}
+.cy-range label{margin:0 0 6px}select{font:inherit;min-height:40px;max-width:100%;color:var(--ink);background:#fff;border:1px solid #9db3a7;border-radius:7px;padding:5px 9px}select:focus-visible,input:focus-visible,.cy-table-wrap:focus-visible{outline:3px solid #427b68;outline-offset:3px}
+.cy-progress strong{color:var(--green);margin-left:4px;font-variant-numeric:tabular-nums}
+.cy-tabs{display:grid;gap:8px;margin:8px 0 19px}.cy-task-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cy-task-group h3{font-size:.88rem;margin:3px 0 5px}.cy-task-buttons{display:grid;gap:5px}.cy-tabs button{display:flex;justify-content:space-between;align-items:center;gap:5px;text-align:left;line-height:1.2}.cy-tabs [aria-current]{background:var(--soft);border-color:#436c59}.cy-check{color:var(--green)}
+.cy-stage{border-radius:12px;padding:clamp(14px,2vw,23px);background:#f8faf6;border:1px solid var(--line)}.cy-stage h3{font-size:1.33rem}.cy-excerpt{margin:13px 0;padding:12px 14px;background:#e9f1e8;border-left:3px solid var(--green);border-radius:0 8px 8px 0}.cy-excerpt figcaption,.cy-figure figcaption{font-size:.87rem;font-weight:730;color:var(--green)}.cy-excerpt blockquote{margin:5px 0 0;font:1.05rem/1.5 var(--serif)}.cy-task-prompt{margin:12px 0;font-weight:650}
+.cy-options{display:grid;gap:6px}.cy-option{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font-weight:500;margin:0;cursor:pointer}.cy-option:hover,.cy-option:has(:checked){border-color:#54816d;background:#edf5ed}.cy-option input{margin:0;accent-color:var(--green);height:17px;width:17px;flex-shrink:0}
+.cy-map,.cy-matches,.cy-chart{display:grid;gap:9px}.cy-route,.cy-matches>div,.cy-chart-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,.5fr);gap:8px;align-items:center;background:#fff;border:1px solid var(--line);padding:9px;border-radius:7px}.cy-route-cities{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:center;gap:5px}.cy-route-cities span:nth-child(2){color:var(--green);text-align:center;font-weight:800}.cy-route-cities span:not(:nth-child(2)){background:#e9f0e8;border-radius:4px;padding:5px 7px;font-size:.86rem;font-weight:650}
+.cy-figure{margin:10px 0}.cy-figure figcaption{margin-bottom:8px}.cy-chart-row{grid-template-columns:62px minmax(0,1fr)}.cy-year{display:grid;grid-template-columns:45px minmax(0,1fr);align-items:center;gap:9px;font-size:.85rem}.cy-year+.cy-year{margin-top:6px}.cy-bar{position:relative;background:#e3ebe5;border-radius:3px;height:26px;overflow:hidden;color:#fff;font-weight:700}.cy-bar div{height:100%;background:#285f4b}.cy-bar.earlier div{background:#3d645c}.cy-bar span{position:absolute;inset:2px auto auto 8px}.cy-safety ul{padding-left:21px}
+.cy-feedback{margin-top:10px;padding:8px 11px;border-radius:6px;background:#f9eedb;color:#4c371a}.cy-feedback[data-result=correct]{background:#e5f1e6;color:#164733}
+.cy-range{display:flex;gap:12px;align-items:center;margin:13px 0}.cy-range label{margin:0}.cy-range input{accent-color:var(--green);max-width:55%}.cy-range output{min-width:32px;text-align:center;background:var(--soft);border-radius:5px;font-weight:700}
+.cy-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}.cy-metrics div{display:flex;flex-direction:column;background:#e5f1e6;padding:6px 8px;border-radius:5px;line-height:1.25;font-size:.76rem}.cy-metrics strong{font-size:1.2rem}.cy-metrics div:nth-child(2),.cy-metrics div:nth-child(3){background:#f9eedb}
+.cy-table-wrap{max-width:100%;overflow:auto}.cy-table-wrap table{width:100%;border-collapse:collapse;font-size:.83rem;background:#fff}.cy-table-wrap th,.cy-table-wrap td{padding:5px 7px;text-align:left;border:1px solid var(--line);min-width:40px}.cy-table-wrap thead{background:#edf3eb}
+.cy-stage pre{max-width:100%;overflow:auto;background:#1b2e27;color:#f5fff5;padding:12px;border-radius:7px;font-size:.81rem}.cy-prompt{min-height:180px}.cy-source{margin-top:16px;color:var(--muted);font-size:.84rem}
+@media(max-width:700px){.cy-route,.cy-matches>div{grid-template-columns:1fr}.cy-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cy-task-groups{grid-template-columns:1fr}}
+@media print{.cy-setup,.cy-tabs,.cy-stage .actions{display:none}}
+.cy-study-group{margin-top:15px}.cy-study-group h4{margin:0 0 7px;font-size:1rem}.cy-study-group dl{margin:0;display:grid;gap:7px}.cy-study-card{padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#fff}.cy-study-card dt{font-weight:740;color:var(--green)}.cy-study-card dd{margin:2px 0 0}.cy-reading-intro{margin-top:6px}.cy-footnotes{color:var(--green);font-size:.81rem;font-weight:700;white-space:nowrap}.cy-footnotes a+a{margin-left:4px}.cy-origin{margin:8px 0 13px;font-size:.87rem;background:#fff}.cy-references li{scroll-margin-top:18px;overflow-wrap:anywhere}.cy-code-guide{padding-left:22px}.cy-range select{min-width:58px}.cy-weight-label{font-size:.93rem}.cy-practice{margin:11px 0;font-size:.96rem}
+.cy-stage .case-workshop-content{padding-top:9px}.case-chart{margin:12px 0;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}.case-chart figcaption{font-size:.84rem;color:var(--muted);margin-bottom:5px}.case-chart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin:8px 0}.case-chart-track{grid-column:1/-1;background:#e3ebe5;height:10px;border-radius:5px;overflow:hidden}.case-chart-track span{display:block;height:100%;background:var(--green)}
+</style>
+</head>
+<body>
+<a class="skip" href="#case-title" id="skip"></a>
+<header class="top"><div class="wrap"><div class="brand"><span class="brand-mark" aria-hidden="true">◎</span><span>Global Social Processes</span></div><div class="languages" role="group" aria-label="Język / Language"><button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div></header>
+<section class="hero"><div class="wrap"><div><div class="course" id="course"></div><h1 id="heading"></h1><p id="intro"></p></div><div class="hero-art" aria-hidden="true"><i></i><i></i></div></div></section>
+<div class="wrap layout">
+<aside class="sidebar"><h2 id="case-label"></h2><button type="button" class="case-button cy-entry" id="cy-open"><span class="symbol" aria-hidden="true">⌕</span><span><strong id="cy-name"></strong><small id="cy-caption"></small></span></button><nav class="case-list" id="case-list" aria-labelledby="case-label"></nav><div class="aside-actions"><button type="button" class="btn" id="random"></button></div><details class="teacher"><summary id="teacher"></summary><p id="teacher-intro"></p><ul id="timing"></ul><p id="teacher-tip"></p></details></aside>
+<main class="panel" id="case-panel" aria-labelledby="case-title">
+<div class="kicker" id="theme"></div><h2 class="case-title" id="case-title" tabindex="-1"></h2><p class="story" id="story"></p>
+<p class="concept"><strong id="concept-name"></strong> <span id="concept"></span><span class="privacy" id="concept-source" style="display:block" hidden></span></p>
+<div id="case-workshop"></div>
+<div class="case-workshop-content" id="case-decision-content" hidden><p class="role" id="role"></p><div class="choices" id="choices" role="group" aria-labelledby="case-task-title"></div><div class="result" id="result" aria-live="polite" aria-atomic="true" hidden></div></div>
+<div class="case-workshop-content" id="case-discussion-content" hidden><ol id="questions"></ol></div>
+<section class="step" aria-labelledby="note-label"><label for="notes" id="note-label"></label><textarea id="notes" spellcheck="true"></textarea><div class="actions"><button class="btn primary" type="button" id="download"></button><button class="btn" type="button" id="share"></button><span class="status" id="status" role="status"></span></div><p class="privacy" id="privacy"></p></section>
+<details id="debrief-box"><summary id="debrief-label"></summary><p id="debrief"></p></details>
+<details id="extra-box"><summary id="extra-label"></summary><p id="extra"></p></details>
+</main><main class="panel" id="cyber-panel" aria-labelledby="cy-title" hidden></main></div>
+<footer class="foot"><div class="wrap" id="footer"></div></footer>
+<script>
+const cases = [
+{
+ id: "rent", theme: "digital", icon: "⌂",
+ pl: {
+ title: "Pokój, którego nie było", concept: ["Zaufanie cyfrowe", "Budowanie zaufania do ludzi i instytucji, z którymi kontaktujemy się przez internet."],
+ story: "Lina przeprowadza się z Portugalii do Polski na studia. W grupie dla studentów z wymiany znajduje ogłoszenie o pokoju we Wrocławiu. Osoba podająca się za właściciela prosi o zaliczkę tego samego dnia. Po przelewie Lina odkrywa, że ogłoszenie było fałszywe. Jej bank informuje ją, że płatność trafiła na konto w innym kraju.",
+ role: "Jesteście zespołem uczelni wspierającym studentów przyjeżdżających z zagranicy. Macie środki na jedno działanie w kolejnym semestrze.",
+ choices: [
+ ["Lista zweryfikowanych ofert", "Uczelnia sprawdza oferty przed publikacją. Zaufanie opiera się na dodatkowej weryfikacji, ale liczba sprawdzonych pokoi może być mała."],
+ ["Wsparcie w różnych językach", "Studenci szybciej dostają wskazówki i pomoc w zgłoszeniu problemu. Jakość ofert na zewnętrznych platformach zależy nadal od tych platform."]
+ ],
+ questions: ["Co w sytuacji Liny jest skutkiem przekraczania granic przez ludzi, informacje i pieniądze?", "Kto miał informacje lub możliwość działania na każdym etapie? Czego mogła nie wiedzieć Lina?", "Co daje Wasza rekomendacja, komu może nie pomóc i po czym po semestrze poznacie, że działa?"],
+ debrief: "Uczelnia, grupa internetowa, bank i studentka dysponują różnymi informacjami. Presja czasu oraz nieznajomość lokalnego rynku zwiększają zależność od pośredników. Porównajcie zapobieganie oszustwu ze wsparciem po zdarzeniu.",
+ extra: "A jeśli uczelnia ma tylko dziesięć sprawdzonych ofert dla stu studentów? Jak rozdzielicie dostęp do nich?"
+ },
+ en: {
+ title: "The room that never was", concept: ["Digital trust", "How we come to trust people and institutions we interact with online."],
+ story: "Lina is moving from Portugal to Poland for university. In an exchange student group, she finds a room advertised in Wrocław. The person claiming to be the landlord asks for a deposit that day. After paying, Lina discovers that the listing was fake. Her bank tells her the payment went to an account in a different country.",
+ role: "You are the university team supporting incoming international students. You have the resources for one initiative next semester.",
+ choices: [
+ ["A list of verified rooms", "The university checks listings before publishing them. This adds a basis for trust, but there may be very few verified rooms."],
+ ["Support in several languages", "Students get guidance more quickly and help reporting problems. External platforms still decide how to handle their listings."]
+ ],
+ questions: ["Which parts of Lina’s situation arise because people, information and money move across borders?", "Who had information or the ability to act at each stage? What might Lina have been unable to find out?", "What would your recommendation achieve, whom might it miss, and how would you know if it worked after a semester?"],
+ debrief: "The university, the online group, the bank and Lina have different pieces of information. Time pressure and unfamiliarity with the housing market increase dependence on intermediaries. Compare measures that prevent fraud with support after it occurs.",
+ extra: "What if the university has only ten verified rooms for a hundred students? How would you allocate access?"
+ }
+},
+{
+ id: "work", theme: "mobility", icon: "◎",
+ pl: {
+ title: "Rodzina na odległość", concept: ["Migracja zarobkowa", "Przeprowadzka do innego miejsca w związku z pracą. Może zmienić podział obowiązków także tam, skąd wyjeżdża pracownik."],
+ story: "Marta pracuje jako opiekunka osób starszych w Niemczech. Część zarobków wysyła rodzinie w Polsce. Jej siostra zajmuje się na co dzień ich ojcem. Agencja proponuje Marcie dłuższe wyjazdy i wyższy dochód, ale rodzina rzadziej będzie mogła spędzać czas razem.",
+ role: "Jesteście zespołem agencji zatrudnienia. Możecie zmienić jeden element oferty dla pracownic opieki.",
+ choices: [
+ ["Krótsze, przewidywalne wyjazdy", "Rodziny mogą planować opiekę i spotkania. Częstsze zmiany pracownic wymagają dodatkowej organizacji także u seniorów."],
+ ["Wyższa stawka za dłuższy wyjazd", "Rośnie dochód pracownicy, jeśli wybierze dłuższy wyjazd. Rodzina może potrzebować więcej wsparcia na miejscu."]
+ ],
+ questions: ["Jak praca Marty w Niemczech zmienia podział obowiązków w Polsce?", "Kto wykonuje płatną i nieodpłatną pracę opiekuńczą w tej historii?", "Jaki warunek powinien towarzyszyć decyzji agencji, żeby uwzględnić interesy pracownicy i obu rodzin?"],
+ debrief: "Opieka jest potrzebna po obu stronach granicy. Wyższy dochód może wspierać gospodarstwo domowe, a dodatkowe obowiązki mogą obejmować osoby, które nie brały udziału w negocjowaniu umowy.",
+ extra: "Jak zmieniłaby się sytuacja, gdyby siostra Marty dostała ofertę pracy w innym mieście?"
+ },
+ en: {
+ title: "Family at a distance", concept: ["Labour migration", "Moving somewhere for work. It can also change how responsibilities are shared in the place a person leaves."],
+ story: "Marta works as an eldercare worker in Germany. She sends some of her earnings to her family in Poland. Her sister looks after their father day to day. The agency offers Marta longer stays at higher pay, but the family would spend less time together.",
+ role: "You work for the employment agency. You can change one part of the offer made to care workers.",
+ choices: [
+ ["Shorter, predictable stays", "Families can plan care and visits. More frequent changes of care worker require extra coordination for the older clients."],
+ ["Higher pay for longer stays", "Workers who choose longer stays earn more. Their families may need more local support."]
+ ],
+ questions: ["How does Marta’s work in Germany change how her family shares responsibilities in Poland?", "Who does paid and unpaid care work in this story?", "What condition should the agency attach to its decision to account for workers and both sets of families?"],
+ debrief: "Care is needed on both sides of the border. Higher earnings can support a household, while extra responsibilities may fall on people who did not negotiate the employment contract.",
+ extra: "How would the situation change if Marta’s sister were offered a job in another city?"
+ }
+},
+{
+ id: "clothes", theme: "economy", icon: "↔",
+ pl: {
+ title: "Prawdziwy koszt bluzy", concept: ["Globalny łańcuch dostaw", "Sieć podmiotów, które w różnych miejscach projektują, produkują, transportują i sprzedają produkt."],
+ story: "Europejska marka sprzedaje bluzy uszyte w Bangladeszu. Po skargach na nieprzewidywalne godziny pracy szwalnia wyjaśnia, że marka zmienia wielkość zamówień tuż przed terminem. Marka obawia się, że dłuższe terminy utrudnią reagowanie na sezonowy popyt.",
+ role: "Jesteście zespołem zakupowym marki. Możecie wprowadzić jedną zmianę na próbę.",
+ choices: [
+ ["Gwarantowany harmonogram zamówień", "Szwalnia może lepiej planować pracę. Marka przejmuje część ryzyka związanego z nietrafioną prognozą sprzedaży."],
+ ["Niezależny kanał zgłoszeń pracowniczych", "Problemy stają się widoczne dla marki. Warunki zatrudnienia zmienią się, jeśli za zgłoszeniami pójdą działania po stronie marki i dostawcy."]
+ ],
+ questions: ["Jak decyzje marki mogą wpłynąć na tydzień pracy osoby szyjącej bluzę?", "Kto ustala reguły współpracy? Co ogranicza możliwość negocjacji po stronie szwalni i pracowników?", "Które dwa wskaźniki pomogłyby ocenić Waszą decyzję? Czyj głos trzeba przy tym uwzględnić?"],
+ debrief: "Godziny pracy łączą się tu z terminami składania zamówień. Porównajcie działanie zmieniające sposób planowania z działaniem, które daje pracownikom możliwość zgłaszania problemów.",
+ extra: "Co się stanie, jeśli sklep przeniesie część zamówień do innej szwalni, żeby utrzymać krótkie terminy?"
+ },
+ en: {
+ title: "The true cost of a hoodie", concept: ["Global supply chain", "The network of organisations involved in designing, making, moving and selling a product in different places."],
+ story: "A European brand sells hoodies made in Bangladesh. After complaints about unpredictable working hours, the factory says the brand often changes order sizes shortly before deadlines. The brand worries that longer lead times would make it harder to respond to seasonal demand.",
+ role: "You are the brand’s purchasing team. You can pilot one change.",
+ choices: [
+ ["A guaranteed order schedule", "The factory can plan shifts more reliably. The brand takes on more of the risk of forecasting demand incorrectly."],
+ ["An independent worker reporting channel", "The brand can see problems sooner. Working conditions change if the brand and supplier act on the reports."]
+ ],
+ questions: ["How could the brand’s decisions affect the working week of someone who makes the hoodies?", "Who sets the terms? What limits the bargaining power of the factory and its workers?", "Which two indicators would help you evaluate your decision? Whose perspective should they represent?"],
+ debrief: "Working hours here are linked to purchasing deadlines. Compare a change to how orders are planned with a measure that makes it easier for workers to report problems.",
+ extra: "What if the retailer moves some orders to a different factory to keep deadlines short?"
+ }
+},
+{
+ id: "heat", theme: "environment", icon: "☀",
+ pl: {
+ title: "Fala upałów i nierówne możliwości", concept: ["Nierówności klimatyczne", "Różnice w narażeniu na skutki zmian klimatu i w zasobach, które pomagają sobie z nimi radzić."],
+ story: "Dwa miasta partnerskie, jedno w Polsce i drugie w Hiszpanii, uruchamiają wspólny projekt dotyczący fal upałów. Pilotaż przewiduje taki sam program w obu miastach. W jednym najbardziej narażeni są starsi mieszkańcy bloków. W drugim wiele osób pracuje na zewnątrz i nie może samodzielnie zmienić godzin pracy.",
+ role: "Jesteście wspólnym zespołem miast. Macie pieniądze na jeden priorytet.",
+ choices: [
+ ["Chłodne przestrzenie publiczne", "Biblioteki i centra sąsiedzkie zapewnią miejsce do odpoczynku. Korzyści zależą od godzin otwarcia i możliwości dojazdu."],
+ ["Zmiana organizacji pracy na zewnątrz", "Miasta mogą wdrożyć dodatkowe przerwy i zmieniać godziny prac miejskich. Pracownicy tam, gdzie miasta nie ustalają grafików, potrzebują współpracy pracodawców."]
+ ],
+ questions: ["Dlaczego to samo zagrożenie może mieć różne skutki w obu miastach?", "Co miasta mogą zrobić razem, a co zależy od lokalnych warunków?", "Jak sprawdzicie, czy pomoc dociera do osób, które mają najmniejszą możliwość ochrony przed upałem?"],
+ debrief: "Porównajcie narażenie z możliwością reakcji. Dostęp do chłodnej przestrzeni i możliwość zmiany godzin pracy zależą od różnych instytucji i zasobów.",
+ extra: "Jak uwzględnicie osoby mieszkające samotnie, które z trudem wychodzą z domu?"
+ },
+ en: {
+ title: "Heatwaves and unequal options", concept: ["Climate inequality", "Differences in exposure to climate impacts and in the resources people have to cope with them."],
+ story: "Two partner cities, one in Poland and one in Spain, launch a joint heatwave project. The pilot proposes the same programme in both cities. In one, older apartment residents face the greatest exposure. In the other, many people work outdoors and cannot choose their working hours.",
+ role: "You are working on the joint city team. There is funding for one priority.",
+ choices: [
+ ["Cool public spaces", "Libraries and community centres provide places to rest. The benefits depend on opening hours and how people get there."],
+ ["Changes to outdoor work schedules", "Cities can add breaks and change hours for municipal work. Reaching workers whose schedules the cities do not control requires cooperation from employers."]
+ ],
+ questions: ["Why might the same hazard affect people differently in the two cities?", "What can the cities do together, and what depends on local conditions?", "How would you check whether support reaches people with the fewest options for protecting themselves?"],
+ debrief: "Compare exposure with the ability to respond. Access to somewhere cool and the ability to change work schedules depend on different institutions and resources.",
+ extra: "How would you reach people who live alone and have difficulty leaving home?"
+ }
+},
+{
+ id: "rumour", theme: "digital", icon: "≈",
+ pl: {
+ title: "Kiedy plotka przekracza granice", concept: ["Przepływ informacji", "Przekazywanie informacji między ludźmi i instytucjami. Jej znaczenie może się zmieniać po drodze."],
+ story: "Krótki film ze starej ulewy zostaje opublikowany ponownie jako informacja o dzisiejszym zamknięciu mostu. Wiadomość przechodzi między grupami mieszkańców w dwóch językach. Część osób zmienia trasę do pracy, a oficjalne sprostowanie miasta ukazuje się tylko w jednym języku.",
+ role: "Jesteście zespołem komunikacji miasta. Macie czas przygotować jedno usprawnienie przed kolejną sytuacją kryzysową.",
+ choices: [
+ ["Wielojęzyczne komunikaty miasta", "Każda wersja zawiera datę i aktualny status. Odbiorcy muszą jednak wiedzieć, gdzie szukać komunikatów."],
+ ["Współpraca z administratorami grup", "Sprostowanie dociera kanałami, z których ludzie już korzystają. Zależy od zaangażowania wielu osób i szybkiego uzgodnienia treści."]
+ ],
+ questions: ["Co zmieniło się podczas przekazywania filmu? Jak można sprawdzić datę i kontekst?", "Czemu sprostowanie może nie dotrzeć do tych samych odbiorców co film?", "Wybierzcie działanie i wyjaśnijcie, jak sprawdzicie, do jakich grup językowych dotarła poprawna informacja."],
+ debrief: "Przepływ informacji zależy od zaufania do nadawcy, języka i struktury grup. Dostępność komunikatu ma znaczenie razem z tym, czy dociera kanałem używanym przez odbiorców.",
+ extra: "Jeśli oficjalny komunikat ma już kilka godzin, jak zaznaczycie, co jest aktualne, a co może się jeszcze zmienić?"
+ },
+ en: {
+ title: "When a rumour crosses borders", concept: ["Information flows", "How information moves between people and institutions. Its meaning may change along the way."],
+ story: "A short video from an old rainstorm is reposted as evidence that a bridge is closed today. The message moves between local groups in two languages. Some people change their route to work, while the city’s official correction appears in only one language.",
+ role: "You are the city communications team. You have time to put one improvement in place before the next emergency.",
+ choices: [
+ ["Multilingual city updates", "Each version includes the date and current status. People still need to know where to find updates."],
+ ["Work with group administrators", "Corrections reach people through channels they already use. The approach depends on cooperation and on agreeing how to phrase updates quickly."]
+ ],
+ questions: ["What changed as the video was shared? How could you check its date and context?", "Why might the correction fail to reach the same audience as the video?", "Choose a response and explain how you would check which language communities received accurate information."],
+ debrief: "Information flows depend on trust in the source, language and how groups are connected. Availability matters alongside whether an update reaches people through channels they use.",
+ extra: "If the official update is already a few hours old, how would you show what is current and what could still change?"
+ }
+},
+{
+ id: "ai", theme: "digital", icon: "✳",
+ pl: {
+ title: "Chatbot dla wszystkich?", concept: ["Nierówności cyfrowe", "Różnice w dostępie do technologii, w umiejętnościach korzystania z niej i w uzyskiwanych korzyściach."],
+ story: "Trzy uczelnie korzystają z tego samego chatbota, żeby pomagać studentom z wymiany. Studenci zauważają, że odpowiedzi w jednym języku są szczegółowe, a w innym pomijają ważny etap rejestracji. Jedna osoba przychodzi do biura za późno, bo polegała na odpowiedzi chatbota.",
+ role: "Jesteście członkami zespołu uczelni. Możecie sfinansować jedno usprawnienie przed kolejną rekrutacją.",
+ choices: [
+ ["Sprawdzenie odpowiedzi w każdym języku", "Testy pomagają wykryć luki przed rekrutacją. Potrzeba osób znających języki i procedury, a dokumenty zmieniają się w czasie."],
+ ["Obsługa ważnych spraw przez pracowników", "Sprawy z terminami trafiają do człowieka. Trzeba zapewnić dyżury i sprawdzić, czy studenci dostają odpowiedź na czas."]
+ ],
+ questions: ["Jak wspólne narzędzie może dawać różne korzyści studentom z różnych krajów?", "Jak oddzielicie błąd modelu od błędu w dokumentach uczelni?", "Jaką informację zbierzecie, żeby ocenić, czy po zmianie sytuacja się poprawiła dla każdej grupy?"],
+ debrief: "Różnice mogą wynikać z działania modelu, przekładu, źródeł lub lokalnej procedury. Porównując odpowiedzi, zadawajcie te same pytania w różnych językach i sprawdzajcie je z aktualną procedurą.",
+ extra: "Co zrobicie, jeżeli najbardziej potrzebna wersja językowa ma niewielu użytkowników, a jej testowanie wymaga dużo czasu?"
+ },
+ en: {
+ title: "A chatbot for everyone?", concept: ["Digital inequality", "Differences in access to technology, in people’s ability to use it, and in the benefits they get from it."],
+ story: "Three universities use the same chatbot to support exchange students. Students notice that answers in one language are detailed, while answers in another leave out an important registration step. One student arrives at the office too late after relying on the chatbot.",
+ role: "You are on the university project team. You can fund one improvement before the next admission round.",
+ choices: [
+ ["Check answers in every language", "Testing helps find gaps before admissions open. It requires people who know the languages and procedures, and official documents can change."],
+ ["Route important queries to staff", "Questions involving deadlines go to a person. The university needs enough staff and must check whether replies arrive in time."]
+ ],
+ questions: ["How can the same tool benefit students from different countries to different degrees?", "How would you distinguish a model error from a mistake in university documents?", "What evidence would show whether the change improved the situation for each group?"],
+ debrief: "Differences could come from the model, the translation, the sources or local procedures. Compare answers to the same questions across languages and check them against the current procedure.",
+ extra: "What if the language version most in need of improvement has few users, but takes a lot of time to test?"
+ }
+}];
+</script>
+<script>
+const caseExercises = {
+ rent:{
+  pl:["Lina czyta ogłoszenie jeszcze w Portugalii. Uczelnia może udostępnić zweryfikowane oferty albo uruchomić pomoc językową. Pomyśl, która z tych opcji działa jeszcze przed wpłatą zaliczki i kto może z niej skorzystać.","Co przekracza granicę, kiedy Lina wpłaca zaliczkę?",["Pieniądze","Pokój","Uczelnia"],"Przelew przenosi pieniądze między krajami. Pokój pozostaje we Wrocławiu.","Liczba sprawdzonych pokoi","Studenci z dostępnym pokojem","Studenci bez sprawdzonej oferty","Każdy pokój może przypaść jednej osobie. Jak przydzielić pokoje, jeśli chętnych jest więcej niż ofert?"],
+  en:["Lina reads the listing while still in Portugal. The university can publish verified listings or provide language support. Consider which option helps before a deposit is paid and who can use it.","What crosses a national border when Lina pays the deposit?",["Money","The room","The university"],"The payment moves money between countries. The room stays in Wrocław.","Verified rooms","Students with a room available","Students without a verified offer","Each room can go to one student. How should the rooms be allocated if there are more students than rooms?"],
+  domain:[10,30,60,100], total:100
+ },
+ work:{
+  pl:["Zarobki Marty trafiają do Polski, ale część opieki nad ojcem przejmuje jej siostra. Zwróć uwagę na to, jak decyzja jednej agencji zmienia podział płatnej i nieodpłatnej pracy w dwóch krajach.","Kto wykonuje nieodpłatną opiekę w Polsce?",["Klienci agencji","Siostra Marty","Agencja zatrudnienia"],"Siostra opiekuje się ojcem. Zmiana grafiku Marty może wpłynąć na ilość pracy jej siostry.","Dyżury wykupione u opiekunki (godz. w tygodniu)","Godziny profesjonalnej opieki","Godziny pozostające rodzinie","Ojciec potrzebuje 20 godzin wsparcia tygodniowo. Kto zyskuje czas, kiedy rośnie liczba płatnych godzin? Kto ponosi koszt?"],
+  en:["Marta sends earnings to Poland while her sister takes on some of their father’s care. Notice how an agency’s decision changes the division of paid and unpaid work in two countries.","Who provides unpaid care in Poland?",["The agency’s clients","Marta’s sister","The employment agency"],"Marta’s sister cares for their father. A change in Marta’s schedule can affect her sister’s workload.","Hours of paid care per week","Hours covered by paid care","Hours left for the family","Their father needs 20 hours of support each week. Who gains time when paid hours increase? Who bears the cost?"],
+  domain:[0,5,10,15,20], total:20
+ },
+ clothes:{
+  pl:["Marka może przenieść koszt nagłej zmiany zamówienia na szwalnię i jej pracowników. Przyjrzyj się, kto decyduje o terminie i kto może skorzystać z bardziej przewidywalnych godzin pracy.","Kto zmienia wielkość zamówienia tuż przed terminem?",["Pracownicy szwalni","Klienci sklepu","Europejska marka"],"Decyzję podejmuje marka. Szwalnia musi dostosować produkcję do nowych warunków.","Dni na realizację dodatkowych 600 sztuk","Sztuki możliwe w zwykłym czasie","Sztuki do przeplanowania","Szwalnia może uszyć dodatkowe 100 bluz dziennie w zwykłym czasie pracy. Jak marka może zmniejszyć liczbę sztuk do przeplanowania?"],
+  en:["A brand can pass the costs of a late order change to the factory and its workers. Consider who sets the deadline and who benefits from more predictable hours.","Who changes the order size shortly before the deadline?",["Factory workers","Store customers","The European brand"],"The brand makes the decision. The factory has to adjust production.","Days to complete 600 extra items","Items possible in regular hours","Items that need rescheduling","The factory can make 100 extra hoodies per day in regular hours. How could the brand reduce the number that need rescheduling?"],
+  domain:[1,2,3,4,5,6], factor:100,total:600
+ },
+ heat:{
+  pl:["To samo zagrożenie ma różne skutki zależnie od mieszkania, pracy i transportu. Wspólna polityka dwóch miast może wymagać różnych rozwiązań dla konkretnych grup.","Co bezpośrednio ogranicza możliwość ochrony osób pracujących na zewnątrz?",["Brak wpływu na godziny pracy","Inna nazwa projektu w drugim mieście","Liczba bibliotek w drugim mieście"],"Pracownicy zależą od decyzji osób organizujących grafik. Sam dostęp do informacji nie zmienia ich godzin pracy.","Osoby z dojazdem do chłodnego miejsca","Osoby objęte wsparciem","Osoby bez tej formy wsparcia","W tej symulacji 100 osób potrzebuje chłodnego miejsca i wszystkie mają tam dostęp, jeśli mogą dojechać. Czy transport wystarczy osobie, która w tym czasie musi pracować?"],
+  en:["The same hazard affects people differently depending on housing, work and transport. A joint policy may need different measures for particular groups.","What directly limits the protection available to outdoor workers?",["They cannot choose their working hours","The project has a different name in the other city","The number of libraries in the other city"],"Workers depend on whoever sets their schedules. Access to information alone does not change their hours.","People with transport to a cool space","People the measure can reach","People without this support","In this simulation, 100 people need a cool space and all can use it if they can get there. Would transport help someone who must work at the same time?"],
+  domain:[20,40,60,80,100],total:100
+ },
+ rumour:{
+  pl:["Film może być autentyczny i jednocześnie wprowadzać w błąd, jeśli zmieniono datę lub miejsce. Zwróć uwagę, czy sprostowanie dociera tymi samymi kanałami co pierwotna wiadomość.","Co najlepiej sprawdzić, żeby ocenić, czy film opisuje sytuację dzisiaj?",["Liczbę udostępnień","Datę oryginalnego filmu i aktualny komunikat miasta","Jakość obrazu"],"Data i bieżący komunikat pomagają sprawdzić, czy materiał rzeczywiście dotyczy dzisiejszej sytuacji.","Odbiorcy, do których dotarło sprostowanie","Zobaczyli sprostowanie","Nie zobaczyli sprostowania","Film zobaczyło 100 osób. Załóż, że sprostowanie dociera wyłącznie do osób z tej grupy. Jak sprawdzisz, czy trafiło także do obu grup językowych?"],
+  en:["A video can be genuine and still mislead if the date or location changes. Consider whether a correction travels through the same channels as the original message.","What is the best way to check whether the video describes today’s situation?",["The number of shares","The date of the original video and the city’s current update","The image quality"],"The date and current update help establish whether the footage relates to today’s situation.","Viewers reached by the correction","Saw the correction","Did not see the correction","A hundred people saw the video. Assume the correction reaches only people in that group. How would you check that it reached both language communities?"],
+  domain:[20,40,60,80,100],total:100
+ },
+ ai:{
+  pl:["Studenci mają dostęp do tego samego chatbota, ale mogą otrzymywać informacje o różnej jakości. Warto sprawdzić, czy odpowiedzi zawierają te same istotne kroki w każdym języku.","Co powinno być punktem odniesienia podczas sprawdzania odpowiedzi chatbota?",["Długość odpowiedzi","Pewność, z jaką chatbot odpowiada","Aktualna procedura rejestracji na uczelni"],"Aktualna procedura pozwala ustalić, czy odpowiedź obejmuje wszystkie wymagane kroki.","Poprawne odpowiedzi w drugim języku","Pełne odpowiedzi","Odpowiedzi z brakującym krokiem","W pierwszym języku poprawnych jest 18 z 20 odpowiedzi. Zmień wynik drugiego języka. Kiedy różnica znika i jakie dodatkowe dane przydałyby się do oceny działania chatbota?"],
+  en:["Students can access the same chatbot and still receive information of different quality. Check whether answers include the same essential steps in each language.","What should you use as the reference when checking chatbot answers?",["Length of the answer","How confident the answer sounds","The university’s current registration procedure"],"The current procedure lets you determine whether the answer includes all required steps.","Correct answers in the second language","Complete answers","Answers missing a step","In the first language, 18 of 20 answers are correct. Change the second language’s score. When does the gap disappear, and what additional data would help evaluate the chatbot?"],
+  domain:[5,10,15,18,20],total:20
+ }
+};
+</script>
+<script>
+const caseWorkshopCopy = {
+ pl:{
+  reading:"Lektura na początek", levels:["Zadania prostsze","Zadania trudniejsze"],
+  tasks:["Sprawdź, co wynika z opisu","Podejmijcie decyzję","Zmień warunki","Uzasadnijcie wybór"],
+  check:"Sprawdź odpowiedź", correct:"Zgadza się.", retry:"Spróbuj jeszcze raz i wróć do opisu.", missing:"Wybierz odpowiedź.",
+  sample:"Fikcyjne liczby do ćwiczenia", code:"Zobacz obliczenie w Pythonie",
+  intro:"Przeczytajcie opis i wybierzcie zadania wskazane przez prowadzącą."
+ },
+ en:{
+  reading:"Start here: reading", levels:["Easier tasks","More challenging tasks"],
+  tasks:["Check what the story tells you","Make a decision","Change the conditions","Justify your choice"],
+  check:"Check answer", correct:"Correct.", retry:"Try again and reread the story.", missing:"Choose an answer.",
+  sample:"Fictional figures for this exercise", code:"See the calculation in Python",
+  intro:"Read the case and choose the tasks assigned by your instructor."
+ }
+};
+
+function renderCaseWorkshop(root, item, language, state, save, decision, discussion) {
+ const text = caseWorkshopCopy[language];
+ const data = caseExercises[item.id];
+ const correct = {rent:0, work:1, clothes:2, heat:0, rumour:1, ai:2}[item.id];
+ const [reading, question, options, feedback, parameter, first, second, assumption] = data[language];
+ const stateIndex = [0, 1, 2, 3, 4].includes(state.workshopPage) ? state.workshopPage : 0;
+
+ function node(tag, content = "", className = "") {
+  const element = document.createElement(tag);
+  element.textContent = content;
+  if (className) element.className = className;
+  return element;
+ }
+
+ function quiz(panel) {
+  const form = node("form");
+  form.append(node("p", question, "cy-task-prompt"));
+  const controls = node("div", "", "cy-options");
+  options.forEach((option, index) => {
+   const label = node("label", "", "cy-option");
+   const input = document.createElement("input");
+   input.type = "radio";
+   input.name = "case-answer";
+   input.value = index;
+   input.checked = state.workshopAnswer === index;
+   label.append(input, node("span", option));
+   controls.append(label);
+  });
+  const actions = node("div", "", "actions");
+  const check = node("button", text.check, "btn primary");
+  check.type = "submit";
+  actions.append(check);
+  const status = node("p", "", "cy-feedback");
+  status.setAttribute("role", "status");
+  status.hidden = true;
+  form.addEventListener("change", event => {
+   state.workshopAnswer = Number(event.target.value);
+   status.hidden = true;
+   save();
+  });
+  form.addEventListener("submit", event => {
+   event.preventDefault();
+   const answer = state.workshopAnswer;
+   status.dataset.result = answer === correct ? "correct" : "retry";
+   status.hidden = false;
+   status.textContent = answer === correct ? text.correct + " " + feedback :
+    answer === undefined ? text.missing : text.retry;
+  });
+  form.append(controls, actions, status);
+  panel.append(form);
+ }
+
+ function simulation(panel) {
+  const rule = node("p", assumption, "cy-task-prompt");
+  const label = node("label", parameter);
+  label.htmlFor = "case-scenario";
+  const select = document.createElement("select");
+  select.id = label.htmlFor;
+  for (const value of data.domain) {
+   const option = node("option", String(value));
+   option.value = value;
+   select.append(option);
+  }
+  select.value = data.domain.includes(state.workshopValue) ? state.workshopValue : data.domain[0];
+  const chart = node("figure", "", "case-chart");
+  chart.append(node("figcaption", text.sample));
+  const measures = node("div");
+  measures.setAttribute("aria-live", "polite");
+  chart.append(measures);
+  const details = document.createElement("details");
+  const code = document.createElement("pre");
+  details.append(node("summary", text.code), code);
+
+  function update() {
+   const value = Number(select.value);
+   const factor = data.factor || 1;
+   const covered = Math.min(data.total, value * factor);
+   const metrics = [[first, covered], [second, data.total - covered]];
+   if (item.id === "ai") metrics.push([language === "pl" ? "Różnica wobec 18 poprawnych" : "Gap from 18 correct answers", Math.abs(18 - covered)]);
+   measures.replaceChildren(...metrics.map(([name, count]) => {
+    const row = node("div", "", "case-chart-row");
+    const track = node("div", "", "case-chart-track");
+    track.setAttribute("aria-hidden", "true");
+    const fill = node("span");
+    fill.style.width = (count / data.total * 100) + "%";
+    track.append(fill);
+    row.append(node("span", name), node("strong", count + " / " + data.total), track);
+    return row;
+   }));
+   const lines = [
+    "setting = " + value, "total = " + data.total,
+    "covered = min(total, setting" + (factor === 1 ? "" : " * " + factor) + ")",
+    "remaining = total - covered", "print(covered, remaining)"
+   ];
+   if (item.id === "ai") lines.push("print(abs(18 - covered))");
+   code.textContent = lines.join("\n");
+  }
+
+  select.addEventListener("change", () => {
+   state.workshopValue = Number(select.value);
+   update();
+   save();
+  });
+  update();
+  panel.append(rule, label, select, chart, details);
+ }
+
+ const nav = node("nav", "", "cy-tabs");
+ nav.setAttribute("aria-label", text.intro);
+ const tabs = [];
+ [text.reading, ...text.tasks].forEach((name, index) => {
+  const button = node("button", name, "btn");
+  button.type = "button";
+  button.addEventListener("click", () => open(index, true));
+  tabs.push(button);
+ });
+ const groups = node("div", "", "cy-task-groups");
+ for (const [index, name] of text.levels.entries()) {
+  const group = node("div", "", "cy-task-group");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", name);
+  const buttons = node("div", "", "cy-task-buttons");
+  buttons.append(...tabs.slice(index * 2 + 1, index * 2 + 3));
+  group.append(node("h3", name), buttons);
+  groups.append(group);
+ }
+ nav.append(tabs[0], groups);
+ const panel = node("section", "", "cy-stage");
+ const title = node("h3");
+ title.tabIndex = -1;
+ title.id = "case-task-title";
+ panel.setAttribute("aria-labelledby", title.id);
+ const body = node("div");
+ panel.append(title, body);
+ root.replaceChildren(node("p", text.intro, "cy-setup"), nav, panel);
+
+ function open(index, focus = false) {
+  tabs.forEach((button, i) => {
+   if (i === index) button.setAttribute("aria-current", "step");
+   else button.removeAttribute("aria-current");
+  });
+  title.textContent = tabs[index].textContent;
+  panel.after(decision, discussion);
+  body.replaceChildren();
+  decision.hidden = index !== 2;
+  discussion.hidden = index !== 4;
+  if (index === 0) body.append(node("p", reading, "cy-reading-intro"));
+  if (index === 1) quiz(body);
+  if (index === 2) body.append(decision);
+  if (index === 3) simulation(body);
+  if (index === 4) body.append(discussion);
+  if (focus) {
+   state.workshopPage = index;
+   save();
+   title.focus();
+  }
+ }
+
+ open(stateIndex);
+}
+</script>
+<script>
+const cyberReadings = [
+ {
+  page: "244",
+  pl: "Aby sprawca mógł zrealizować swoją cyberprzestępczą aktywność, musi wytworzyć w swojej ofierze poczucie bezpieczeństwa.",
+  en: "To carry out cybercriminal activity, the perpetrator must create a sense of safety in the victim."
+ },
+ {
+  page: "",
+  pl: "Wirtualność i rozwój technologii urealnia zaproponowaną przez Marshala McLuhana ideę globalnej wioski związanej ze zbliżaniem się różnych, często prezentujących inne systemy prawne czy moralne grup społecznych, dzięki osiągnięciom nowych technologii i upowszechnieniu obiegu informacji.",
+  en: "Virtuality and technological development bring Marshall McLuhan’s idea of the global village to life. New technologies and widespread information flows bring different social groups closer together, even when their legal or moral systems differ."
+ },
+ {
+  page: "238",
+  pl: "W 2014 roku udział gospodarstw domowych w UE korzystających z internetu wyniósł 81% (Polska 75%), co stanowi wzrost o 21 pkt proc. w porównaniu z rokiem 2008 (Polska 27 pkt proc.).",
+  en: "In 2014, the share of households using the internet was 81% in the EU and 75% in Poland. Compared with 2008, this was an increase of 21 percentage points in the EU and 27 in Poland."
+ },
+ {
+  page: "246",
+  pl: "Żeby skutecznie walczyć z cyberprzestępcami, musimy współpracować bardzo ściśle z informatykami, programistami, analitykami, matematykami oraz z socjologami.",
+  en: "To tackle cybercrime effectively, we must work very closely with computer scientists, programmers, analysts, mathematicians and sociologists."
+ }
+];
+
+const cyberTitle = {pl:"Sprawa Liny", en:"Lina’s case"};
+const cyberSources = {
+ pl:{page:"s.", intro:"Wstęp", quote:"Fragment tekstu"},
+ en:{page:"p.", intro:"Introduction", quote:"Classroom translation from Polish"}
+};
+
+const cyberCopy = {
+ pl:{
+  nav:"Interaktywna lektura", lead:"Fikcyjna historia studentki, która szuka pokoju przed przyjazdem na wymianę do Wrocławia.",
+  story:[
+   "Lina mieszka w Portugalii. Za dwa tygodnie zaczyna semestr na uczelni we Wrocławiu. Ma już bilet, ale ciągle szuka pokoju. Przegląda ogłoszenia w grupie dla studentów z wymiany. Część ofert rozumie dzięki tłumaczeniu w telefonie, a na kilka wcześniejszych wiadomości nie dostała odpowiedzi.",
+   "W końcu znajduje pokój w zasięgu swojego budżetu. Ogłoszenie ma zdjęcia i adres, a osoba, która je zamieściła, przedstawia się jako właściciel mieszkania. Mówi Linie, że na pokój czekają już inni i że rezerwacja jest możliwa po wpłaceniu zaliczki do końca dnia. Lina nie może obejrzeć mieszkania osobiście, a nie zna jeszcze nikogo we Wrocławiu, kto mógłby jej pomóc. Decyduje się na przelew.",
+   "Następnego dnia ogłoszenie znika, a osoba, z którą pisała, przestaje odpowiadać. Lina kontaktuje się ze swoim bankiem w Portugalii i dowiaduje się, że przelew trafił na konto w trzecim kraju. Ma potwierdzenie płatności i zapis rozmowy, ale wciąż potrzebuje pokoju. Zastanawia się, w czym mogą jej pomóc bank, platforma i uczelnia."
+  ],
+  instructionTitle:"Jak pracować z zadaniami?",
+  instructions:[
+   "Przeczytajcie historię i wybierzcie z menu zadania wskazane przez prowadzącą. Możecie zacząć od dowolnego.",
+   "Jeśli w wybranym zadaniu jest cytat z artykułu, przeczytajcie go i wykorzystajcie w ćwiczeniu. W zadaniu o zaufaniu wskażcie, co Lina mogła sprawdzić przed przelewem. W zadaniu z wykresem odszukajcie liczby w cytacie i obliczcie brakujące wartości.",
+   "Po wykonaniu zadania kliknijcie „Sprawdź odpowiedź”. Zapiszcie w notatkach jedną rzecz, którą ustaliliście."
+  ],
+  levels:["Zadania prostsze","Zadania trudniejsze"],
+  progress:"Zaliczone zadania", steps:["Zaufanie online","Przepływy między krajami","Wykres z artykułu","Bezpieczna reakcja","Python i dane","AI i sprawdzanie wyników"],
+  check:"Sprawdź odpowiedź", next:"Następne zadanie", correct:"Zgadza się.", retry:"Jeszcze jedna próba.", incomplete:"Uzupełnij wszystkie pola w tym zadaniu.", select:"Wybierz…",
+  q1:"Który krok pozwoli Linie sprawdzić, czy ogłoszeniodawca ma prawo wynająć pokój, zanim wpłaci zaliczkę?",
+  evidence:["Zdjęcia i logo w ogłoszeniu","Presja na decyzję tego samego dnia","Potwierdzenie przez niezależny kanał"],
+  feedback1:["Zdjęcia i logo budują wiarygodność wizualną. Pytanie dotyczy niezależnego potwierdzenia.","Termin wyjaśnia presję, pod którą jest Lina. Pytanie dotyczy niezależnego potwierdzenia.","Sprawdzenie oferty przez kanał znaleziony niezależnie od ogłoszenia pomaga oddzielić wrażenie wiarygodności od potwierdzenia."],
+  q2:"Uzupełnij schemat. Przypisz do każdej trasy to, co się przemieszcza.",
+  routes:[["Portugalia","Polska"],["Oferta pokoju w Polsce","Lina w Portugalii"],["Bank Liny w Portugalii","Konto w trzecim kraju"]],
+  flows:["Pieniądze","Osoba","Informacja"], feedback2:"Przeprowadzka Liny, dostęp do ogłoszenia i płatność mają różne trasy. Bliskość w globalnej wiosce współistnieje z granicami państw i rozproszoną odpowiedzialnością.",
+  q3:"Odczytaj fragment tekstu i uzupełnij wykres. Odejmij wzrost wyrażony w punktach procentowych od wartości z 2014 r.",
+  chart:"Udział gospodarstw domowych korzystających z internetu", chartNote:"Dane historyczne cytowane w artykule, s. 238, za U. Grzegą (2015).", countries:["UE","Polska"],
+  dataFeedback:"UE: 81 − 21 = 60%. Polska: 75 − 27 = 48%. W Polsce wzrost był większy, mimo że udział w 2014 r. pozostał niższy. Wykres dotyczy internetu, a do badania liczby oszustw potrzebne byłyby osobne dane.",
+  q4:"Połącz każde działanie z jego odbiorcą lub wykonawcą, a potem przeczytaj checklistę ochrony.",
+  actions:["Sprawdzić zgłoszenie dotyczące przelewu","Sprawdzić zgłoszenie i zareagować na fałszywą ofertę","Pomóc studentom znaleźć wiarygodne oferty i wsparcie"],
+  actors:["Uczelnia","Bank","Platforma"], feedback4:"Bank, platforma oraz uczelnia widzą różne części problemu. Połączenie perspektyw pozwala wspierać osoby, które mają mniej dostępu do rzetelnych informacji i zaufanych kontaktów.",
+  safety:"Jak się zabezpieczać", tips:["Przed płatnością sprawdź ofertę lub tożsamość nadawcy przez niezależnie znaleziony kontakt.","Jeśli wiadomość dotyczy konta lub płatności, otwórz oficjalną aplikację albo samodzielnie wpisz znany adres usługi.","Jeśli pieniądze już wyszły, skontaktuj się szybko z bankiem jego oficjalnym kanałem i zachowaj informacje o zdarzeniu. Zgłoś fałszywą ofertę platformie. Podejrzane wiadomości i strony można zgłosić do CERT Polska."],
+  cert:"Zalecenia CERT Polska", certBank:"CERT Polska o bezpiecznych zakupach online",
+  q5:"Zmień próg ręcznej weryfikacji i zobacz, co stanie się z dwiema pomyłkami. Zbiór 8 fikcyjnych ofert ma znany wynik niezależnego sprawdzenia.",
+  flags:["Presja czasu","Brak potwierdzenia","Rozbieżne informacje"], table:["Oferta","Wynik sprawdzenia","Punkty","Reguła"], truth:["Prawdziwa","Fałszywa"], decisions:["Poza kolejką","Do weryfikacji"],
+  threshold:"Próg", measures:["Fałszywe w kolejce","Prawdziwe w kolejce","Fałszywe poza kolejką","Prawdziwe poza kolejką"],
+  getPython:"Pobierz plik .py", runPython:"Uruchom plik poleceniem python3 cyber_lab.py. Symulacja nad tabelą pokazuje tę samą regułę. Zmień threshold lub unverified_weight i uruchom kod ponownie.",
+  pythonQuestion:"Porównaj progi 1 i 3. Przy którym więcej fałszywych ofert pozostaje poza kolejką do sprawdzenia?",
+  pythonOptions:["Przy progu 1","Przy progu 3","Wynik jest taki sam"], pythonFeedback:"Wyższy próg zmniejsza kolejkę, ale pomija więcej fałszywych ofert. Reguła ustala kolejność ręcznego sprawdzania. Wyniki z ośmiu fikcyjnych rekordów nie wystarczą do jej oceny na prawdziwych danych.",
+  q6:"Poproście AI o pomoc w napisaniu lub wyjaśnieniu kodu. Porównajcie liczby z symulacją i odtwórzcie wynik dla jednej oferty ręcznie.",
+  promptLabel:"Skopiuj lub zmień ten prompt", prompt:"Jestem na pierwszym roku. Na podstawie fikcyjnych danych i kodu poniżej wyjaśnij w prostych słowach, jak działa próg. Dla progu {threshold} policz, ile ofert w każdej z czterech kategorii trafia do zestawienia. Pokaż obliczenia dla oferty D. Zaznacz, czego te dane nie pozwalają stwierdzić. Następnie zmień kod tak, aby wypisywał dla każdej oferty identyfikator, punkty i decyzję. Posługuj się wyłącznie fikcyjną tabelą.",
+  aiNote:"Użyj wyłącznie fikcyjnych danych z ćwiczenia. Zadanie da się wykonać w parze bez konta AI: jedna osoba podaje przewidywanie, druga sprawdza tabelę i kod.",
+  aiQuestion:"Który test sprawdza, czy odpowiedź AI jest zgodna z danymi?",
+  aiOptions:["Porównanie liczby ofert z tabelą i ręczne przeliczenie wybranego wiersza","Porównanie tego, jak pewnie brzmi odpowiedź","Sprawdzenie, czy odpowiedź zawiera trudne słownictwo"],
+  aiFeedback:"Tabela i reguła dostarczają niezależnego punktu odniesienia. Poproś AI o wyjaśnienie każdej linii i sprawdź, czy kod daje ten sam wynik dla kilku progów.",
+  recap:"Wasza rekomendacja", recapText:"Wybierzcie jedno działanie ochronne. Uzasadnijcie je jednym fragmentem tekstu, obserwacją z zadania i perspektywą osoby lub instytucji. Jeśli wykonaliście zadanie z Pythonem lub AI, dodajcie wynik symulacji lub krótką ocenę odpowiedzi AI.",
+  note:"Notatki grupy", export:"Pobierz notatki i wyniki"
+ },
+ en:{
+  nav:"Interactive reading", lead:"A fictional story about a student looking for a room before her exchange semester in Wrocław.",
+  story:[
+   "Lina lives in Portugal. Her semester at a university in Wrocław starts in two weeks. She already has a ticket and still needs a room. She searches an exchange student group for listings. She uses her phone to translate some of them, and several of her earlier messages have gone unanswered.",
+   "At last she finds a room within her budget. The ad includes photos and an address, and the person who posted it says they own the flat. They tell Lina others are waiting and she can reserve it by transferring a deposit before the end of the day. Lina cannot see the flat in person and does not yet know anyone in Wrocław who could help. She decides to transfer the deposit.",
+   "The next day, the listing disappears and the person stops replying. Lina contacts her bank in Portugal and learns that the money went to an account in a third country. She has a payment receipt and a record of the conversation, and she still needs somewhere to live. She wonders what the bank, the platform and the university can each do to help."
+  ],
+  instructionTitle:"How to work through the tasks",
+  instructions:[
+   "Read the story and choose the tasks assigned by your instructor. You can start with any of them.",
+   "If a task includes a passage from the article, read it and use it in the exercise. In the trust task, identify what Lina could have checked before paying. In the chart task, find the figures in the passage and calculate the missing values.",
+   "After finishing a task, click ‘Check answer’. Note one thing you learned."
+  ],
+  levels:["Easier tasks","More challenging tasks"],
+  progress:"Tasks completed", steps:["Online trust","Cross-border flows","A chart from the article","Responding safely","Python and data","AI and verification"],
+  check:"Check answer", next:"Next task", correct:"Correct.", retry:"Try again.", incomplete:"Complete all fields in this task.", select:"Choose…",
+  q1:"What would help Lina check whether the advertiser can legitimately rent out the room before she sends a deposit?",
+  evidence:["Photos and a logo in the ad","Pressure to decide on the same day","Confirmation through an independent channel"],
+  feedback1:["Photos and a logo make a listing look credible. The question asks for independent confirmation.","The deadline explains why Lina feels under pressure. The question asks for independent confirmation.","Checking through a channel found independently of the listing helps distinguish something that looks credible from something you can verify."],
+  q2:"Complete the diagram. Match each route with what moves along it.",
+  routes:[["Portugal","Poland"],["Listing for a room in Poland","Lina in Portugal"],["Lina’s bank in Portugal","Account in a third country"]],
+  flows:["Money","A person","Information"], feedback2:"Lina’s move, access to the listing and payment follow different routes. The closeness of the global village coexists with national borders and distributed responsibility.",
+  q3:"Read the passage and complete the chart. Subtract the increase in percentage points from the 2014 value.",
+  chart:"Share of households using the internet", chartNote:"Historical figures quoted in the article, p. 238, citing U. Grzega (2015).", countries:["EU","Poland"],
+  dataFeedback:"EU: 81 − 21 = 60%. Poland: 75 − 27 = 48%. Poland had a bigger increase and still had a lower share in 2014. The chart measures internet use. To study the number of scams, you would need separate data.",
+  q4:"Match each action with the organisation that can take it, then read the protection checklist.",
+  actions:["Review a report about the transfer","Review the report and respond to the fake listing","Help students find reliable listings and support"],
+  actors:["University","Bank","Platform"], feedback4:"The bank, platform and university each see different parts of the problem. Bringing their perspectives together can help people with fewer reliable sources of information and trusted contacts.",
+  safety:"How to protect yourself", tips:["Before paying, check the listing or sender’s identity through a contact you found independently.","If a message concerns an account or payment, open the official app or type the known official address yourself.","If you have already paid, contact your bank promptly through an official channel and keep a record of what happened. Report the fake listing to the platform. In Poland, you can report suspicious messages and sites to CERT Polska."],
+  cert:"CERT Polska guidance (Polish)", certBank:"CERT Polska on online shopping safety (Polish)",
+  q5:"Change the threshold for manual review and see what happens to the two types of error. The eight fictional listings come with an independent verification label.",
+  flags:["Time pressure","No confirmation","Inconsistent details"], table:["Listing","Verified label","Score","Rule output"], truth:["Genuine","Fake"], decisions:["Outside queue","Review"],
+  threshold:"Threshold", measures:["Fake in queue","Genuine in queue","Fake outside queue","Genuine outside queue"],
+  getPython:"Download .py file", runPython:"Run the file with python3 cyber_lab.py. The simulation above the table uses the same rule. Change threshold or unverified_weight and run the code again.",
+  pythonQuestion:"When the threshold goes from 1 to 3, at which level do more fake listings stay outside the review queue?",
+  pythonOptions:["At threshold 1","At threshold 3","The result is the same"], pythonFeedback:"A higher threshold shortens the queue and misses more fake listings. The rule prioritises manual review. Eight fictional records cannot tell you how well it works with real data.",
+  q6:"Ask AI to help write or explain the code. Compare its counts with the simulation and reproduce the result for one listing by hand.",
+  promptLabel:"Copy or adapt this prompt", prompt:"I’m a first-year student. Using the fictional data and code below, explain how the threshold works in plain English. For threshold {threshold}, count the listings in each of the four categories. Show your calculation for listing D. Explain what these data cannot establish. Then modify the code to print the listing ID, score and decision for each row. Work only with the fictional table provided.",
+  aiNote:"Use only the fictional data from this exercise. You can also do the task in pairs without an AI account. One student predicts the result, and the other checks the table and code.",
+  aiQuestion:"Which test checks whether the AI answer matches the data?",
+  aiOptions:["Compare the counts with the table and recalculate one row by hand","See how confident the answer sounds","Check whether the answer uses technical vocabulary"],
+  aiFeedback:"The table and rule give you an independent reference. Ask AI to explain each line and check whether the code gives the same result at multiple thresholds.",
+  recap:"Your recommendation", recapText:"Choose one protective action. Support it with one passage, one observation from a task and the perspective of a person or organisation. If you worked on the Python or AI task, add a simulation result or a brief assessment of the AI response.",
+  note:"Group notes", export:"Download notes and results"
+ }
+};
+
+const cyberOffers = [
+ {id:"A", signals:[1,1,1], fake:1},
+ {id:"B", signals:[1,1,0], fake:1},
+ {id:"C", signals:[0,1,1], fake:1},
+ {id:"D", signals:[1,0,0], fake:1},
+ {id:"E", signals:[0,1,0], fake:0},
+ {id:"F", signals:[1,0,0], fake:0},
+ {id:"G", signals:[0,0,0], fake:0},
+ {id:"H", signals:[0,0,0], fake:0}
+];
+</script>
+<script>
+const cyberReferences = [
+ {name:"Dyczek, B., Piechocińska, D., Wieczorek, B. (2022). Rzeczywistość a świat iluzji w ujęciu cyberprzestępczości. Acta Universitatis Wratislaviensis. Sociologia, 74, 237–247."},
+ {name:"Grzega, U. (2015). Dostęp do Internetu w gospodarstwach domowych a unowocześnianie konsumpcji w Polsce i UE. Ekonomiczne Problemy Usług, 117, 359–367.", url:"https://bazhum.muzhp.pl/articles/152029"},
+ {name:"Hargittai, E. (2002). Second-Level Digital Divide: Differences in People’s Online Skills. First Monday, 7(4).", url:"https://doi.org/10.5210/fm.v7i4.942"},
+ {name:"van Deursen, A. J. A. M., Helsper, E. J. (2015). The Third-Level Digital Divide: Who Benefits Most from Being Online? · DOI 10.1108/S2050-206020150000010002", url:"https://research.utwente.nl/files/5352228/CH002.pdf"},
+ {name:"Nieles, M., Dempsey, K., Pillitteri, V. (2017). An Introduction to Information Security. NIST SP 800-12 Rev. 1.", url:"https://csrc.nist.gov/pubs/sp/800/12/r1/final"},
+ {name:"NIST CSRC Glossary · Social Engineering", url:"https://csrc.nist.gov/glossary/term/social_engineering"},
+ {name:"CERT Polska · Phishing: jak rozpoznać oszustwo i nie dać się nabrać", url:"https://wiedza.cert.pl/bezpieczenstwo-osobiste/rozpoznanie-phishingu/"},
+ {name:"CERT Polska · Uwierzytelnianie wieloskładnikowe (MFA)", url:"https://wiedza.cert.pl/odpornosc-infrastruktury/bezpieczenstwo-webowe/mfa/"},
+ {name:"CERT Polska · Bezpieczne zakupy online", url:"https://wiedza.cert.pl/bezpieczenstwo-osobiste/bezpieczne-zakupy-online/"},
+ {name:"Python 3 Tutorial · More Control Flow Tools", url:"https://docs.python.org/3/tutorial/controlflow.html"}
+];
+
+const cyberTheory = {
+ pl: {
+  tab:"Lektura na początek", title:"Zanim zaczniesz. Podstawy cyberbezpieczeństwa",
+  intro:"Przeczytaj karty przed rozwiązaniem sprawy Liny. Zwróć uwagę, kto może potwierdzić informację, kto jest narażony na szkodę i jakie zasoby pomagają jej uniknąć.",
+  start:"Przejdź do pierwszego zadania", book:"Źródła i lektury oryginalne",
+  origin:"Na czym opiera się to zadanie?", sourceTitle:"Źródła", sourceLink:"Przejdź do przypisu",
+  sourceGuide:"Cudzysłów oznacza fragment artykułu. Opisy pojęć są parafrazami. Sprawa Liny, pytania, grafiki i zbiór ofert powstały na potrzeby ćwiczenia.",
+  groups:[
+   ["Cyberbezpieczeństwo i ryzyko", [
+    ["Cyberbezpieczeństwo", "Ochrona systemów, usług i danych. W modelu CIA pytamy o poufność (kto ma dostęp), integralność (czy ktoś zmienił dane bez uprawnień) oraz dostępność (czy uprawniona osoba może skorzystać z usługi, kiedy jej potrzebuje).", [5]],
+    ["Zagrożenie, podatność, ryzyko i incydent", "Zagrożenie to możliwość wyrządzenia szkody. Podatność to słabość, która może ułatwić szkodę, np. używanie tego samego hasła w kilku serwisach. Ryzyko zależy od prawdopodobieństwa i skutków. Incydent to zdarzenie, które narusza bezpieczeństwo lub mu zagraża.", [5]]
+   ]],
+   ["Iluzja, zaufanie i ochrona", [
+    ["Iluzja wiarygodności i socjotechnika", "Na s. 244–245 autorzy opisują, jak można zbudować poczucie bezpieczeństwa w fałszywej sytuacji. Socjotechnika polega na wprowadzaniu ludzi w błąd, żeby skłonić ich np. do ujawnienia informacji lub wykonania płatności. Poczucie zaufania warto skonfrontować z niezależnym potwierdzeniem.", [1,6]],
+    ["Phishing", "Odmiana socjotechniki, w której fałszywa wiadomość lub strona próbuje wyłudzić informacje, na przykład dane logowania. Fałszywa oferta pokoju to oszustwo; o phishingu mówilibyśmy np. wtedy, gdyby Lina została skierowana do fałszywego logowania.", [6,7]],
+    ["Weryfikacja i MFA", "Sprawdź wiadomość w samodzielnie otwartej aplikacji lub przez znany kontakt. MFA, czyli uwierzytelnianie wieloskładnikowe, wymaga składników z różnych kategorii, np. hasła i klucza fizycznego. MFA chroni logowanie. Wiarygodność ogłoszenia sprawdza się osobno.", [7,8,9]]
+   ]],
+   ["Globalna wioska i nierówności cyfrowe", [
+    ["Globalna wioska", "We Wstępie autorzy odwołują się do McLuhana, aby opisać, jak technologia zbliża grupy funkcjonujące w różnych porządkach społecznych i prawnych. W sprawie Liny ogłoszenie można przeczytać z innego kraju, a informacje potrzebne do reakcji są rozproszone między instytucjami.", [1]],
+    ["Nierówności cyfrowe", "Trzy pytania pomagają rozpoznać nierówność. Dostęp: czy Lina ma połączenie, urządzenie i dostęp do ofert? Umiejętności: czy potrafi sprawdzić źródło, język i warunki płatności? Korzyści: czy dzięki internetowi rzeczywiście znajduje bezpieczne mieszkanie? Hargittai badała kompetencje, a van Deursen i Helsper opisali realne efekty korzystania z internetu.", [3,4]],
+    ["Jak czytać dane historyczne", "Na s. 238 artykuł przytacza za Grzegą dane o korzystaniu z internetu w gospodarstwach domowych. Wykres w ćwiczeniu dotyczy jednego wymiaru nierówności. Badanie umiejętności, korzyści lub skali oszustw wymaga innych danych.", [1,2]]
+   ]]
+  ],
+  origins:[
+   ["Cytat i pomysł: poczucie bezpieczeństwa oraz iluzja wiarygodności, s. 244–245. Ogłoszenie i wybór odpowiedzi to fikcyjne przykłady dydaktyczne.",[1,6,7]],
+   ["Cytat i pomysł: globalna wioska ze Wstępu, s. 237. Trasy ludzi, informacji i pieniędzy ilustrują ten wątek na fikcyjnym przypadku.",[1]],
+   ["Liczby na 2014 r. i zmiana w punktach procentowych: s. 238, przypis 2 do Grzegi. Wartości dla 2008 r. wyliczamy z tych liczb.",[1,2]],
+   ["Cytat i pomysł współpracy różnych dyscyplin: s. 246. Role instytucji są częścią symulacji. Kroki ochronne opierają się na materiałach CERT Polska.",[1,7,8,9]],
+   ["Zbiór danych i reguła punktowa zostały napisane do ćwiczenia. Wiersze nie są danymi z artykułu. Dokumentacja Pythona wyjaśnia użyte konstrukcje.",[10]],
+   ["Prompt, skrypt i kryterium oceny odpowiedzi AI zostały przygotowane do ćwiczenia na fikcyjnym zbiorze.",[10]]
+  ],
+  inequality:"Ujęcie nierówności cyfrowych opracowano na podstawie Hargittai (2002) oraz van Deursena i Helsper (2015).",
+  weight:"Waga braku niezależnego potwierdzenia", codeOpen:"Kod Pythona i wyjaśnienie", copyCode:"Skopiuj kod", copied:"Kod skopiowany.", codeCopyFail:"Zaznacz i skopiuj kod ręcznie.",
+  rule:"Presja czasu i rozbieżne informacje dają po 1 punkcie. Dla braku potwierdzenia ustaw wagę 1 lub 2. Wynik równy progowi lub wyższy kieruje ofertę do ręcznego sprawdzenia.",
+  codeSteps:[
+   "for przechodzi kolejno przez oferty. W każdym wierszu 0 oznacza brak sygnału, a 1 jego obecność.",
+   "score to suma punktów. unverified * unverified_weight pozwala przypisać większą wagę jednemu sygnałowi.",
+   "review = score >= threshold daje True albo False. if, elif i else zliczają cztery możliwe wyniki."
+  ],
+  modify:"Wybierz próg 2, zmień wagę z 1 na 2 i znajdź ofertę E. Przewidź, co zmieni się w kolejce, a potem porównaj tabelę z wynikiem skryptu."
+ },
+ en: {
+  tab:"Start here: reading", title:"Before you start. Cybersecurity basics",
+  intro:"Read these cards before investigating Lina’s case. Ask who can verify information, who could be harmed and what resources help protect people.",
+  start:"Start the first task", book:"References and original readings",
+  origin:"What is this task based on?", sourceTitle:"Sources", sourceLink:"Go to reference",
+  sourceGuide:"The passages are quoted in the Polish version. This English version uses classroom translations. The concept cards paraphrase their sources. Lina’s case, the questions, graphics and dataset were created for the exercise.",
+  groups:[
+   ["Cybersecurity and risk", [
+    ["Cybersecurity", "Protecting systems, services and data. The CIA model asks about confidentiality (who can access information), integrity (whether anyone changed it without permission) and availability (whether an authorised person can use a service when needed).", [5]],
+    ["Threat, vulnerability, risk and incident", "A threat is a potential source of harm. A vulnerability is a weakness that makes the harm possible, such as reusing the same password across services. Risk depends on likelihood and impact. An incident is an event that compromises or threatens security.", [5]]
+   ]],
+   ["Illusion, trust and protection", [
+    ["Illusions of credibility and social engineering", "On pp. 244–245 the authors describe how a false situation can create a sense of safety. Social engineering deceives people into doing something such as disclosing information or making a payment. Independently verifying a claim helps test that sense of trust.", [1,6]],
+    ["Phishing", "A form of social engineering in which a deceptive message or page seeks sensitive information, such as login details. The fake room listing is a scam. It could also involve phishing if Lina were directed to a fake sign-in page.", [6,7]],
+    ["Verification and MFA", "Check the message through an app you opened yourself or a trusted contact. Multi-factor authentication (MFA) requires factors from different categories, such as a password and a physical key. MFA protects sign-in. A listing’s legitimacy needs a separate check.", [7,8,9]]
+   ]],
+   ["The global village and digital inequalities", [
+    ["The global village", "In the introduction the authors draw on McLuhan to describe how technology brings groups with different social and legal arrangements closer together. Lina can view the listing from abroad, while information needed to respond is spread across organisations.", [1]],
+    ["Digital inequalities", "Three questions help identify inequality. Access: does Lina have a connection, device and access to listings? Skills: can she check the source, language and payment terms? Outcomes: does internet use actually help her secure a safe place to live? Hargittai studied skills, while van Deursen and Helsper studied tangible outcomes.", [3,4]],
+    ["Reading historical data", "On p. 238 the article cites Grzega’s figures on household internet use. The exercise chart concerns one dimension of inequality. Studying skills, benefits or the scale of fraud requires different data.", [1,2]]
+   ]]
+  ],
+  origins:[
+   ["Passage and idea: a sense of safety and apparent credibility, pp. 244–245. The listing and response options are fictional teaching examples.",[1,6,7]],
+   ["Passage and idea: the global village in the introduction, p. 237. The routes followed by people, information and money illustrate the idea in a fictional case.",[1]],
+   ["The 2014 numbers and the percentage-point changes are on p. 238, footnote 2 citing Grzega. The 2008 values are calculated from these figures.",[1,2]],
+   ["Passage and idea: collaboration across disciplines, p. 246. The institutions’ roles are part of the simulation. Protective steps draw on CERT Polska guidance.",[1,7,8,9]],
+   ["The dataset and scoring rule were written for this exercise. The rows are fictional. The Python tutorial explains the programming constructs used here.",[10]],
+   ["The prompt, script and verification task were created for this exercise using the fictional dataset.",[10]]
+  ],
+  inequality:"This definition of digital inequality draws on Hargittai (2002) and van Deursen and Helsper (2015).",
+  weight:"Weight of missing independent confirmation", codeOpen:"Python code and explanation", copyCode:"Copy code", copied:"Code copied.", codeCopyFail:"Select and copy the code manually.",
+  rule:"Time pressure and inconsistent details add 1 point each. Give missing confirmation a weight of 1 or 2. A score that meets or exceeds the threshold sends the listing for manual review.",
+  codeSteps:[
+   "for visits each listing in turn. In each row 0 means a signal is absent and 1 means it is present.",
+   "score is the sum of the points. unverified * unverified_weight lets one signal count more.",
+   "review = score >= threshold returns True or False. if, elif and else count the four possible outcomes."
+  ],
+  modify:"Set the threshold to 2, change the weight from 1 to 2 and find listing E. Predict how the queue changes, then compare the table with the script output."
+ }
+};
+</script>
+<script>
+function createCyberLab(root, state, save) {
+ const correct = [[2], [1, 2, 0], [0, 2], [1, 2, 0], [1], [0]];
+ const taskGroups = [[0, 1, 3], [2, 4, 5]];
+ const taskOrder = taskGroups.flat();
+ const chartOptions = [[60, 54, 81], [75, 52, 48]];
+ const escape = value => String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+ })[char]);
+ const escList = (items, tag = "li") => items.map(item => '<' + tag + '>' + escape(item) + '</' + tag + '>').join("");
+ const find = selector => root.querySelector(selector);
+ const selected = (value, match) => value === match ? " selected" : "";
+ const choiceData = state.answers ??= {};
+ const passed = state.passed ??= {};
+ let step = Number.isInteger(state.step) ? Math.max(0, Math.min(state.step, taskOrder.length - 1)) : 0;
+ let theory = state.theory ?? !Object.keys(choiceData).length;
+ let weight = state.weight === 2 ? 2 : 1;
+ let threshold = [1,2,3].includes(state.threshold) ? state.threshold : 2;
+ let lang = "pl";
+ let t = cyberCopy[lang];
+ let reading = cyberTheory[lang];
+
+ function citations(numbers) {
+  return '<span class="cy-footnotes"> ' + numbers.map(number =>
+   '<a href="#cy-ref-' + number + '" data-reference="' + number + '" aria-label="' +
+   escape(reading.sourceLink) + ' ' + number + '">[' + number + ']</a>').join("") + '</span>';
+ }
+
+ function bibliography() {
+  const items = cyberReferences.map((ref, i) => {
+   const text = escape(ref.name);
+   const entry = ref.url ? '<a href="' + escape(ref.url) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>' : text;
+   return '<li id="cy-ref-' + (i + 1) + '" tabindex="-1">' + entry + '</li>';
+  }).join("");
+  return '<details class="cy-references" id="cy-references"><summary>' + escape(reading.book) + '</summary><ol>' + items + '</ol></details>';
+ }
+
+ function theoryPanel() {
+  const groups = reading.groups.map(([name, terms]) => '<div class="cy-study-group"><h4>' + escape(name) + '</h4><dl>' +
+   terms.map(([term, definition, refs]) => '<div class="cy-study-card"><dt>' + escape(term) + '</dt><dd>' +
+    escape(definition) + citations(refs) + '</dd></div>').join("") + '</dl></div>').join("");
+  return '<h3 id="cy-stage-title" tabindex="-1">' + escape(reading.title) + '</h3><p class="cy-reading-intro">' +
+   escape(reading.intro) + '</p>' + groups + '<div class="actions"><button type="button" class="btn primary" data-step="0">' +
+   escape(reading.start) + '</button></div>';
+ }
+
+
+ function excerpt(index) {
+  const reading = cyberReadings[index];
+  const source = cyberSources[lang];
+  const location = reading.page ? source.page + " " + reading.page : source.intro + " · " + source.page + " 237";
+  return '<figure class="cy-excerpt"><figcaption>' + escape(source.quote) + ' · ' + escape(location) + citations([1]) +
+   '</figcaption><blockquote>' + escape(reading[lang]) + '</blockquote></figure>';
+ }
+
+ function options(values, index, label) {
+  const answer = choiceData[step]?.[index];
+  return '<select data-answer="' + index + '" aria-label="' + escape(label) + '">' +
+   '<option value="">' + escape(t.select) + '</option>' + values.map((value, i) =>
+    '<option value="' + i + '"' + selected(answer, i) + '>' + escape(value) + '</option>').join("") + '</select>';
+ }
+
+ function radio(values) {
+  return '<div class="cy-options">' + values.map((value, index) =>
+   '<label class="cy-option"><input type="radio" name="cy-answer" data-answer="0" value="' + index + '"' +
+   (choiceData[step]?.[0] === index ? ' checked' : '') + '><span>' + escape(value) + '</span></label>').join("") + '</div>';
+ }
+
+ function bar(value, earlier = false) {
+  return '<div class="cy-bar' + (earlier ? ' earlier' : '') + '"><div style="width:' + value + '%"></div><span>' + value + '%</span></div>';
+ }
+
+ function drawChart() {
+  const plot = t.countries.map((name, index) => '<div class="cy-chart-row"><strong>' + escape(name) + '</strong><div>' +
+   '<div class="cy-year"><span>2014</span>' + bar([81,75][index]) + '</div>' +
+   '<div class="cy-year"><span>2008</span>' + (passed[2] ? bar([60,48][index], true) :
+   options(chartOptions[index].map(value => value + "%"), index, name + " 2008")) + '</div></div></div>').join("");
+  return '<figure class="cy-figure"><figcaption>' + escape(t.chart) + '</figcaption><div class="cy-chart">' + plot +
+   '</div><p class="privacy">' + escape(t.chartNote) + '</p></figure>';
+ }
+
+ function flowMap() {
+  return '<div class="cy-map">' + t.routes.map(([from, to], index) =>
+   '<div class="cy-route"><div class="cy-route-cities"><span>' + escape(from) + '</span><span aria-hidden="true">→</span><span>' +
+   escape(to) + '</span></div>' + options(t.flows, index, from + " → " + to) + '</div>').join("") + '</div>';
+ }
+
+ function organisationMap() {
+  return '<div class="cy-matches">' + t.actions.map((action, index) =>
+   '<div><p>' + escape(action) + '</p>' + options(t.actors, index, action) + '</div>').join("") +
+   '</div><details class="cy-safety"><summary>' + escape(t.safety) + '</summary><ul>' + escList(t.tips) +
+   '</ul><p><a href="https://moje.cert.pl/komunikaty/2026/85/link-do-weryfikacji-konta-moze-prowadzic-do-utraty-danych-logowania/" target="_blank" rel="noopener noreferrer">' +
+   escape(t.cert) + '</a> · <a href="https://wiedza.cert.pl/bezpieczenstwo-osobiste/bezpieczne-zakupy-online/" target="_blank" rel="noopener noreferrer">' +
+   escape(t.certBank) + '</a></p></details>';
+ }
+
+ function python() {
+  const rows = cyberOffers.map(offer => '    ("' + offer.id + '", ' + offer.signals.join(", ") + ', ' + offer.fake + '),').join("\n");
+  return [
+   "# listing, time_pressure, unverified, inconsistent, fake", "offers = [", rows, "]", "",
+   "threshold = " + threshold, "unverified_weight = " + weight, "fake_in_queue = 0", "genuine_in_queue = 0", "fake_outside_queue = 0", "genuine_outside_queue = 0", "",
+   "for listing, time_pressure, unverified, inconsistent, fake in offers:",
+   "    score = time_pressure + unverified * unverified_weight + inconsistent", "    review = score >= threshold",
+   "    if review and fake:", "        fake_in_queue += 1",
+   "    elif review:", "        genuine_in_queue += 1",
+   "    elif fake:", "        fake_outside_queue += 1",
+   "    else:", "        genuine_outside_queue += 1", "",
+   'print("Fake in queue:", fake_in_queue)', 'print("Genuine in queue:", genuine_in_queue)',
+   'print("Fake outside queue:", fake_outside_queue)', 'print("Genuine outside queue:", genuine_outside_queue)', ""
+  ].join("\n");
+ }
+
+ function dataset() {
+  const measures = [0, 0, 0, 0];
+  const rows = cyberOffers.map(offer => {
+   const [timePressure, unverified, inconsistent] = offer.signals;
+   const score = timePressure + unverified * weight + inconsistent;
+   const review = Number(score >= threshold);
+   measures[2 * (1 - review) + (1 - offer.fake)]++;
+   return '<tr><th scope="row">' + offer.id + '</th>' + escList(offer.signals, "td") +
+    '<td>' + escape(t.truth[offer.fake]) + '</td><td>' + score + '</td><td>' + escape(t.decisions[review]) + '</td></tr>';
+  }).join("");
+  const [id, truth, score, output] = t.table;
+  const headings = [id, ...t.flags, truth, score, output];
+  return '<div class="cy-metrics" aria-live="polite">' + measures.map((count, index) =>
+   '<div><strong>' + count + '</strong><span>' + escape(t.measures[index]) + '</span></div>').join("") +
+   '</div><div class="cy-table-wrap" tabindex="0"><table><thead><tr>' + headings.map(heading =>
+    '<th scope="col">' + escape(heading) + '</th>').join("") + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+ }
+
+ function pythonLab() {
+  return '<p>' + escape(reading.rule) + '</p><div class="cy-range"><label for="cy-threshold">' +
+   escape(t.threshold) + '</label><input id="cy-threshold" type="range" min="1" max="3" value="' + threshold +
+   '"><output for="cy-threshold" id="cy-value">' + threshold + '</output></div><div class="cy-range"><label class="cy-weight-label" for="cy-weight">' +
+   escape(reading.weight) + '</label><select id="cy-weight"><option value="1"' + selected(weight,1) + '>1</option><option value="2"' +
+   selected(weight,2) + '>2</option></select></div><div id="cy-dataset">' +
+   dataset() + '</div><details open><summary>' + escape(reading.codeOpen) + '</summary><p>' + escape(t.runPython) +
+   '</p><pre id="cy-code">' + escape(python()) + '</pre><div class="actions"><button type="button" class="btn" data-python>' +
+   escape(t.getPython) + '</button><button type="button" class="btn" data-copy-code>' + escape(reading.copyCode) +
+   '</button><span class="status" id="cy-code-status" role="status"></span></div><ol class="cy-code-guide">' +
+   escList(reading.codeSteps) + '</ol><p class="cy-practice">' + escape(reading.modify) +
+   '</p></details><p class="cy-task-prompt">' + escape(t.pythonQuestion) + '</p>' + radio(t.pythonOptions);
+ }
+
+ function aiLab() {
+  const prompt = t.prompt.replace("{threshold}", threshold) + "\n\n" + python();
+  return '<label for="cy-prompt">' + escape(t.promptLabel) + '</label><textarea id="cy-prompt" class="cy-prompt" spellcheck="false">' +
+   escape(state.prompts?.[lang] ?? prompt) + '</textarea><p class="privacy">' + escape(t.aiNote) +
+   '</p><p class="cy-task-prompt">' + escape(t.aiQuestion) + '</p>' + radio(t.aiOptions);
+ }
+
+ function saveFile(filename, text) {
+  downloadText(filename, text);
+ }
+
+ function exportNotes() {
+  const tasks = taskOrder.filter(index => passed[index]).map(index => "✓ " + t.steps[index]);
+  const measured = (choiceData[4] || choiceData[5] || state.threshold || state.weight)
+   ? "\n" + t.threshold + ": " + threshold + "\n" + reading.weight + ": " + weight : "";
+  const copy = [cyberTitle[lang], "", ...tasks, measured, t.note, state.notes || ""].join("\n");
+  saveFile("lina-case-" + lang + ".txt", copy);
+ }
+
+ function reportFeedback() {
+  const box = find("#cy-feedback");
+  box.hidden = false;
+  box.dataset.result = passed[step] ? "correct" : "retry";
+  const details = [t.feedback1[choiceData[0]?.[0]], t.feedback2, t.dataFeedback, t.feedback4, t.pythonFeedback, t.aiFeedback];
+  box.textContent = passed[step] ? t.correct + " " + details[step] : t.retry + (step === 0 ? " " + (details[0] || "") : "");
+ }
+
+ function verify() {
+  const answer = choiceData[step] || [];
+  const expected = correct[step];
+  if (!expected.every((_, index) => Number.isInteger(answer[index]))) {
+   const box = find("#cy-feedback");
+   box.hidden = false;
+   box.dataset.result = "retry";
+   box.textContent = t.incomplete;
+   return;
+  }
+  passed[step] = expected.every((value, index) => answer[index] === value);
+  save();
+  if (step === 2 && passed[step]) find("#cy-chart-slot").innerHTML = drawChart();
+  updateProgress();
+  reportFeedback();
+ }
+
+ function updateProgress() {
+  const complete = taskOrder.filter(index => passed[index]).length;
+  find("#cy-progress").textContent = String(complete);
+  root.querySelectorAll(".cy-tabs [data-step]").forEach(button => {
+   button.querySelector(".cy-check").textContent = passed[Number(button.dataset.step)] ? "✓" : "";
+  });
+ }
+
+ function render(language, focus = "") {
+  lang = language;
+  t = cyberCopy[lang];
+  reading = cyberTheory[lang];
+  const theoryTab = '<button type="button" class="btn cy-theory-tab" data-theory' +
+   (theory ? ' aria-current="step"' : '') + '>' + escape(reading.tab) + '</button>';
+  const tabs = taskGroups.map((group, groupIndex) => {
+   const titleId = "cy-level-" + groupIndex;
+   const buttons = group.map(index =>
+    '<button type="button" class="btn" data-step="' + index + '"' + (!theory && index === step ? ' aria-current="step"' : '') +
+    '><span>' + escape(t.steps[index]) + '</span><span class="cy-check" aria-hidden="true"></span></button>').join("");
+   return '<div class="cy-task-group" role="group" aria-labelledby="' + titleId + '"><h3 id="' + titleId + '">' +
+    escape(t.levels[groupIndex]) + '</h3><div class="cy-task-buttons">' + buttons + '</div></div>';
+  }).join("");
+  const stage = theory ? theoryPanel() : taskPanel();
+  root.innerHTML = '<div class="kicker">' + escape(t.nav) + '</div><h2 id="cy-title" class="case-title" tabindex="-1">' +
+   escape(cyberTitle[lang]) + '</h2><p class="story">' + escape(t.lead) + '</p><div class="cy-setting">' +
+   escList(t.story, "p") + '</div><section class="cy-instructions" aria-labelledby="cy-instructions-title">' +
+   '<h3 id="cy-instructions-title">' + escape(t.instructionTitle) + '</h3><ol>' + escList(t.instructions) + '</ol></section>' +
+   '<div class="cy-setup"><p class="cy-progress" role="status">' + escape(t.progress) + ' <strong id="cy-progress"></strong></p></div>' +
+   '<nav class="cy-tabs" aria-label="' + escape(t.nav) + '">' + theoryTab + '<div class="cy-task-groups">' + tabs + '</div>' + '</nav><section class="cy-stage" aria-labelledby="cy-stage-title">' + stage + '</section>' +
+   '<section class="step"><h3>' + escape(t.recap) + '</h3><p>' + escape(t.recapText) +
+   '</p><label for="cy-notes">' + escape(t.note) + '</label><textarea id="cy-notes"></textarea><div class="actions">' +
+   '<button class="btn" type="button" data-notes>' + escape(t.export) + '</button>' +
+   '</div></section><p class="cy-source">' + escape(reading.sourceGuide) + '</p>' + bibliography();
+  find("#cy-notes").value = state.notes || "";
+  updateProgress();
+  if (!theory && passed[step]) reportFeedback();
+  if (focus) find(focus)?.focus();
+ }
+
+ function taskPanel() {
+  const nextStep = taskOrder[taskOrder.indexOf(step) + 1];
+  const question = [t.q1,t.q2,t.q3,t.q4,t.q5,t.q6][step];
+  const exercise = [
+   () => radio(t.evidence), flowMap, () => '<div id="cy-chart-slot">' + drawChart() + '</div>',
+   organisationMap, pythonLab, aiLab
+  ][step]();
+  const [origin, refs] = reading.origins[step];
+  return '<h3 id="cy-stage-title" tabindex="-1">' + escape(t.steps[step]) + '</h3>' + (step < 4 ? excerpt(step) : '') +
+   '<details class="cy-origin" open><summary>' + escape(reading.origin) + '</summary><p>' +
+   escape(origin) + citations(refs) + '</p></details><p class="cy-task-prompt">' + escape(question) + '</p>' + exercise +
+   '<div class="actions"><button type="button" class="btn primary" data-check>' + escape(t.check) + '</button>' +
+   (nextStep !== undefined ? '<button class="btn" type="button" data-next>' + escape(t.next) + '</button>' : '') +
+   '</div><p id="cy-feedback" class="cy-feedback" role="status" hidden></p>';
+ }
+
+ function updateDataset() {
+  find("#cy-dataset").innerHTML = dataset();
+  find("#cy-code").textContent = python();
+  find("#cy-code-status").textContent = "";
+ }
+
+ function goTo(index) {
+  step = index;
+  theory = false;
+  state.theory = false;
+  state.step = step;
+  save();
+  render(lang, "#cy-stage-title");
+ }
+
+ root.addEventListener("click", async event => {
+  const footnote = event.target.closest("[data-reference]");
+  if (footnote) {
+   event.preventDefault();
+   find("#cy-references").open = true;
+   const entry = find("#cy-ref-" + footnote.dataset.reference);
+   entry.focus();
+   entry.scrollIntoView({block:"nearest"});
+   return;
+  }
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.hasAttribute("data-theory")) {
+   theory = true;
+   state.theory = true;
+   save();
+   render(lang, "#cy-stage-title");
+  }
+  if (button.hasAttribute("data-copy-code")) {
+   let message = reading.copied;
+   try {
+    await navigator.clipboard.writeText(python());
+   } catch {
+    message = reading.codeCopyFail;
+   }
+   const status = find("#cy-code-status");
+   if (status) status.textContent = message;
+  }
+  if (button.hasAttribute("data-step")) goTo(Number(button.dataset.step));
+  if (button.hasAttribute("data-next")) goTo(taskOrder[taskOrder.indexOf(step) + 1]);
+  if (button.hasAttribute("data-check")) verify();
+  if (button.hasAttribute("data-python")) saveFile("cyber_lab.py", python());
+  if (button.hasAttribute("data-notes")) exportNotes();
+ });
+ root.addEventListener("change", event => {
+  const field = event.target;
+  if (field.id === "cy-weight") {
+   weight = Number(field.value);
+   state.weight = weight;
+   updateDataset();
+   save();
+  }
+  if (field.hasAttribute("data-answer")) {
+   choiceData[step] ??= [];
+   choiceData[step][Number(field.dataset.answer)] = field.value === "" ? null : Number(field.value);
+   passed[step] = false;
+   updateProgress();
+   find("#cy-feedback").hidden = true;
+   save();
+  }
+ });
+ root.addEventListener("input", event => {
+  const field = event.target;
+  if (field.id === "cy-notes") state.notes = field.value;
+  if (field.id === "cy-prompt") {
+   state.prompts ??= {};
+   state.prompts[lang] = field.value;
+  }
+  if (field.id === "cy-threshold") {
+   threshold = Number(field.value);
+   state.threshold = threshold;
+   find("#cy-value").value = threshold;
+   updateDataset();
+  }
+  save();
+ });
+ return render;
+}
+</script>
+<script>
+"use strict";
+const labels = {
+ pl: {
+  skip:"Przejdź do przypadku", course:"Globalne procesy społeczne · I rok", heading:"Laboratorium przypadków", intro:"Wybierzcie sytuację, podejmijcie decyzję i sprawdźcie, jak to, co dzieje się w jednym miejscu, wpływa na ludzi i instytucje gdzie indziej.",
+  list:"Wybierz przypadek", random:"Losuj inny przypadek", teacher:"Przebieg zajęć · 45 min", teacherIntro:"Przydziel przypadki grupom po 3–5 osób. Każda grupa przygotowuje krótką rekomendację.",
+  timing:["5 min · przeczytanie opisu i wyjaśnienie pojęcia","15 min · wybór decyzji i odpowiedzi na pytania","20 min · krótkie prezentacje i porównanie przypadków","5 min · wspólne podsumowanie"],
+  teacherTip:"Zapytaj, jakie granice przekraczają ludzie, pieniądze, towary lub informacje i kto ma największy wpływ na decyzje.",
+  themes:{digital:"Życie cyfrowe",mobility:"Migracja i opieka",economy:"Globalna gospodarka",environment:"Klimat i nierówności"},
+  decision:"Podejmijcie decyzję", outcome:"Możliwe skutki", discussion:"Porozmawiajcie w grupie", notes:"Notatki i rekomendacja", placeholder:"Co wybieracie, dlaczego i czyją perspektywę warto jeszcze uwzględnić?",
+  download:"Pobierz notatki", share:"Kopiuj link do przypadku", copied:"Link skopiowany.", copyFailed:"Skopiuj adres z paska przeglądarki.", privacy:"Notatki zapisują się w tej przeglądarce. Plik z notatkami możesz pobrać na swoje urządzenie.", memoryOnly:"Notatki są dostępne do zamknięcia lub odświeżenia strony. Pobierz plik, aby je zachować.",
+  debrief:"Omówienie po dyskusji", extra:"Co by było, gdyby…?", footer:"Globalne procesy społeczne · Fikcyjne sytuacje do dyskusji", recommendation:"Wybrana decyzja"
+ },
+ en: {
+  skip:"Skip to case", course:"Global Social Processes · First year", heading:"Case Lab", intro:"Choose a situation, make a decision, and see how what happens in one place affects people and institutions elsewhere.",
+  list:"Choose a case", random:"Pick another case at random", teacher:"Class plan · 45 min", teacherIntro:"Assign the cases to groups of 3–5 students. Each group prepares a short recommendation.",
+  timing:["5 min · read the case and explain the concept","15 min · choose an option and discuss the questions","20 min · brief presentations and comparison across cases","5 min · whole-class wrap-up"],
+  teacherTip:"Ask what crosses borders, whether people, money, goods or information, and who has the most influence over the decisions.",
+  themes:{digital:"Digital life",mobility:"Migration and care",economy:"Global economy",environment:"Climate and inequality"},
+  decision:"Make a decision", outcome:"Possible consequences", discussion:"Discuss in your group", notes:"Notes and recommendation", placeholder:"What do you choose, why, and whose perspective should you also consider?",
+  download:"Download notes", share:"Copy link to case", copied:"Link copied.", copyFailed:"Copy the address from your browser.", privacy:"Notes are saved in this browser. You can download a copy to your device.", memoryOnly:"Notes are available until you close or reload the page. Download a copy to keep them.",
+  debrief:"Debrief after discussion", extra:"What if…?", footer:"Global Social Processes · Fictional cases for discussion", recommendation:"Selected decision"
+ }
+};
+
+const storageKey = "global-social-processes-case-lab-v1";
+const byId = id => document.getElementById(id);
+const put = (id, value) => {byId(id).textContent = value;};
+const isEmbedded = window.parent !== window && location.protocol === "about:";
+const appAddress = new URL(isEmbedded ? document.baseURI : location.href);
+const isWeb = /^https?:$/.test(appAddress.protocol);
+const parameters = appAddress.searchParams;
+const fromUrl = parameters.get("lang");
+let saved = {};
+let persistent = true;
+
+try {
+ const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+ saved = stored && typeof stored === "object" ? stored : {};
+} catch {
+ persistent = false;
+}
+
+let lang = fromUrl === "en" || fromUrl === "pl" ? fromUrl : saved.lang === "en" ? "en" : "pl";
+let current = cases.find(item => item.id === parameters.get("case")) || cases[0];
+let cyberMode = parameters.get("case") === "cyber";
+const work = saved.work && typeof saved.work === "object" ? saved.work : {};
+const languageButtons = [...document.querySelectorAll("[data-lang]")];
+const caseList = byId("case-list");
+const choices = byId("choices");
+const renderCyber = createCyberLab(byId("cyber-panel"), work.cyber ??= {}, save);
+
+function save() {
+ try {
+  localStorage.setItem(storageKey, JSON.stringify({lang, work}));
+ } catch {
+  persistent = false;
+ }
+ put("privacy", persistent ? labels[lang].privacy : labels[lang].memoryOnly);
+}
+
+function caseAddress() {
+ const url = new URL(appAddress);
+ url.searchParams.set("lang", lang);
+ url.searchParams.set("case", cyberMode ? "cyber" : current.id);
+ url.hash = "";
+ return url;
+}
+
+function syncUrl() {
+ if (isWeb && !isEmbedded) history.replaceState(null, "", caseAddress());
+}
+
+function downloadText(filename, text) {
+ const host = isEmbedded ? window.parent : window;
+ const url = host.URL.createObjectURL(new Blob([text], {type:"text/plain;charset=utf-8"}));
+ const link = host.document.createElement("a");
+ link.href = url;
+ link.download = filename;
+ host.document.body.append(link);
+ link.click();
+ link.remove();
+ setTimeout(() => host.URL.revokeObjectURL(url), 1000);
+}
+
+function entry() {
+ work[current.id] ??= {};
+ return work[current.id];
+}
+
+function showDecision() {
+ const result = byId("result");
+ const index = entry().choice;
+ const choice = current[lang].choices[index];
+ [...choices.children].forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+ result.replaceChildren();
+ result.hidden = !choice;
+ if (choice) {
+  const heading = document.createElement("strong");
+  heading.textContent = labels[lang].outcome;
+  result.append(heading, document.createTextNode(choice[1]));
+ }
+}
+
+function itemList(id, texts) {
+ byId(id).replaceChildren(...texts.map(text => {
+  const li = document.createElement("li");
+  li.textContent = text;
+  return li;
+ }));
+}
+
+function activate(item, focus = true) {
+ if (item !== current) {
+  byId("debrief-box").open = false;
+  byId("extra-box").open = false;
+ }
+ current = item;
+ cyberMode = false;
+ render(focus);
+}
+
+function render(focus = false) {
+ const t = labels[lang];
+ const c = current[lang];
+ document.documentElement.lang = lang;
+ languageButtons.forEach(button => button.setAttribute("aria-pressed", button.dataset.lang === lang));
+ const texts = {
+  skip:t.skip, "cy-name":cyberTitle[lang], "cy-caption":cyberCopy[lang].nav, course:t.course, heading:t.heading, intro:t.intro, "case-label":t.list,
+  random:t.random, teacher:t.teacher, "teacher-intro":t.teacherIntro, "teacher-tip":t.teacherTip,
+  theme:t.themes[current.theme], "case-title":c.title, story:c.story, "concept-name":c.concept[0] + ".", concept:c.concept[1],
+  role:c.role, "note-label":t.notes,
+  download:t.download, share:t.share, status:"", "debrief-label":t.debrief, debrief:c.debrief,
+  "extra-label":t.extra, extra:c.extra, footer:t.footer
+ };
+ Object.entries(texts).forEach(([id, value]) => put(id, value));
+ const conceptSource = byId("concept-source");
+ conceptSource.hidden = current.id !== "ai";
+ if (!conceptSource.hidden) {
+  const refs = [3,4].map(number => {
+   const link = document.createElement("a");
+   const ref = cyberReferences[number - 1];
+   link.href = ref.url;
+   link.target = "_blank";
+   link.rel = "noopener noreferrer";
+   link.textContent = "[" + number + "]";
+   link.title = ref.name;
+   return link;
+  });
+  conceptSource.replaceChildren(document.createTextNode(cyberTheory[lang].inequality + " "), ...refs);
+ }
+ byId("share").hidden = !isWeb;
+ itemList("timing", t.timing);
+ itemList("questions", c.questions);
+
+ caseList.replaceChildren(...cases.map(item => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "case-button";
+  button.setAttribute("aria-current", !cyberMode && item === current);
+  const icon = document.createElement("span");
+  icon.className = "symbol";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = item.icon;
+  const text = document.createElement("span");
+  const title = document.createElement("strong");
+  title.textContent = item[lang].title;
+  const caption = document.createElement("small");
+  caption.textContent = t.themes[item.theme];
+  text.append(title, caption);
+  button.append(icon, text);
+  button.addEventListener("click", () => activate(item));
+  return button;
+ }));
+
+ choices.replaceChildren(...c.choices.map(([title], index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "choice";
+  button.textContent = title;
+  button.addEventListener("click", () => {
+   entry().choice = index;
+   showDecision();
+   save();
+  });
+  return button;
+ }));
+ showDecision();
+ byId("notes").placeholder = t.placeholder;
+ byId("notes").value = entry().notes || "";
+ save();
+ syncUrl();
+ const casePanel = byId("case-panel");
+ const decisionContent = byId("case-decision-content");
+ const discussionContent = byId("case-discussion-content");
+ const workshop = byId("case-workshop");
+ if (!cyberMode) workshop.after(decisionContent, discussionContent);
+ casePanel.hidden = cyberMode;
+ byId("cyber-panel").hidden = !cyberMode;
+ byId("cy-open").setAttribute("aria-current", cyberMode);
+ byId("skip").href = cyberMode ? "#cy-title" : "#case-title";
+ if (cyberMode) {
+  renderCyber(lang, focus ? "#cy-title" : "");
+ } else {
+  renderCaseWorkshop(workshop, current, lang, entry(), save, decisionContent, discussionContent);
+  if (focus) byId("case-title").focus();
+ }
+}
+
+byId("skip").addEventListener("click", event => {
+ event.preventDefault();
+ byId(cyberMode ? "cy-title" : "case-title").focus();
+});
+languageButtons.forEach(button => button.addEventListener("click", () => {
+ lang = button.dataset.lang;
+ render();
+}));
+byId("cy-open").addEventListener("click", () => {
+ cyberMode = true;
+ render(true);
+});
+byId("random").addEventListener("click", () => {
+ const available = cases.filter(item => item !== current);
+ activate(available[Math.floor(Math.random() * available.length)]);
+});
+byId("notes").addEventListener("input", event => {
+ entry().notes = event.target.value;
+ save();
+});
+byId("share").addEventListener("click", async () => {
+ try {
+  await navigator.clipboard.writeText(caseAddress().href);
+  put("status", labels[lang].copied);
+ } catch {
+  put("status", labels[lang].copyFailed);
+ }
+});
+byId("download").addEventListener("click", () => {
+ const t = labels[lang];
+ const c = current[lang];
+ const chosen = c.choices[entry().choice];
+ const text = ["Global Social Processes | Case Lab", c.title, "", c.story, "", ...c.questions, ""];
+ if (chosen) text.push(t.recommendation + " — " + chosen[0], "");
+ text.push(t.notes, entry().notes || "");
+ downloadText("case-lab-" + current.id + "-" + lang + ".txt", text.join("\r\n"));
+});
+render();
+</script>
+</body>
+</html>
