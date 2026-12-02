@@ -46,7 +46,10 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
  .cy-summary-part .cy-summary-pages{margin:3px 0 0;color:var(--muted);font-size:.84rem}
  .cy-summary-prompt{margin-top:16px;padding:10px 12px;border-radius:6px;background:var(--soft)}
  .cy-summary-prompt ol{margin:6px 0 0}
+ .section-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+ .section-nav button[aria-current="page"]{background:var(--green);border-color:var(--green);color:#fff}
  .warmup{margin-block:24px 0}
+ #theory-view{padding-bottom:32px}
  .warmup h2{font-size:clamp(1.65rem,3vw,2.4rem)}
  .warmup>p{margin-top:7px;max-width:76ch}
  .crime-theory{margin-top:20px}
@@ -65,11 +68,16 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
 </style>
 </head>
 <body>
-<a class="skip" href="#case-title" id="skip"></a>
+<a class="skip" href="#warmup-title" id="skip"></a>
 <header class="top"><div class="wrap"><div class="brand"><span class="brand-mark" aria-hidden="true">◎</span><span>Global Social Processes</span></div><div class="languages" role="group" aria-label="Język / Language"><button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></div></header>
 <section class="hero"><div class="wrap"><div><div class="course" id="course"></div><h1 id="heading"></h1><p id="intro"></p></div><div class="hero-art" aria-hidden="true"><i></i><i></i></div></div></section>
+<nav class="wrap section-nav actions" id="section-nav">
+ <button class="btn" type="button" id="open-theory" aria-controls="theory-view"></button>
+ <button class="btn" type="button" id="open-cases" aria-controls="cases-view"></button>
+</nav>
+<main id="theory-view" aria-labelledby="warmup-title">
 <section class="wrap panel warmup" aria-labelledby="warmup-title">
- <h2 id="warmup-title"></h2>
+ <h2 id="warmup-title" tabindex="-1"></h2>
  <p id="warmup-theory"></p>
  <div class="actions"><button type="button" class="btn" id="warmup-article"></button></div>
  <section class="crime-theory" aria-labelledby="crime-title">
@@ -89,7 +97,8 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
  <ol id="warmup-prompts"></ol>
  <div class="actions"><button type="button" class="btn primary" id="warmup-next"></button></div>
 </section>
-<div class="wrap layout">
+</main>
+<div class="wrap layout" id="cases-view" hidden>
 <aside class="sidebar"><h2 id="case-label" tabindex="-1"></h2><button type="button" class="case-button cy-entry" id="cy-open"><span class="symbol" aria-hidden="true">⌕</span><span><strong id="cy-name"></strong><small id="cy-caption"></small></span></button><nav class="case-list" id="case-list" aria-labelledby="case-label"></nav><div class="aside-actions"><button type="button" class="btn" id="random"></button></div></aside>
 <main class="panel" id="case-panel" aria-labelledby="case-title">
 <div class="kicker" id="theme"></div><h2 class="case-title" id="case-title" tabindex="-1"></h2><p class="story" id="story"></p>
@@ -1908,7 +1917,7 @@ const warmupCopy = {
 
 const labels = {
  pl: {
-  skip:"Przejdź do przypadku", course:"Globalne procesy społeczne · I rok", heading:"Laboratorium przypadków", intro:"Wybierzcie sytuację, podejmijcie decyzję i sprawdźcie, jak to, co dzieje się w jednym miejscu, wpływa na ludzi i instytucje gdzie indziej.",
+  nav:"Sekcje laboratorium", cases:"Studia przypadków", skip:"Przejdź do treści", course:"Globalne procesy społeczne · I rok", heading:"Laboratorium przypadków", intro:"Przeczytajcie teorię, omówcie pytania i wybierzcie studium przypadku.",
   list:"Wybierz przypadek", random:"Losuj inny przypadek",
   themes:{digital:"Życie cyfrowe",mobility:"Migracja i opieka",economy:"Globalna gospodarka",environment:"Klimat i nierówności"},
   decision:"Podejmijcie decyzję", outcome:"Możliwe skutki", discussion:"Porozmawiajcie w grupie", notes:"Notatki i rekomendacja", placeholder:"Co wybieracie, dlaczego i czyją perspektywę warto jeszcze uwzględnić?",
@@ -1916,7 +1925,7 @@ const labels = {
   debrief:"Omówienie po dyskusji", extra:"Co by było, gdyby…?", footer:"Globalne procesy społeczne · Fikcyjne sytuacje do dyskusji", recommendation:"Wybrana decyzja"
  },
  en: {
-  skip:"Skip to case", course:"Global Social Processes · First year", heading:"Case Lab", intro:"Choose a situation, make a decision, and see how what happens in one place affects people and institutions elsewhere.",
+  nav:"Case Lab sections", cases:"Case studies", skip:"Skip to content", course:"Global Social Processes · First year", heading:"Case Lab", intro:"Read the theory, discuss the questions and choose a case study.",
   list:"Choose a case", random:"Pick another case at random",
   themes:{digital:"Digital life",mobility:"Migration and care",economy:"Global economy",environment:"Climate and inequality"},
   decision:"Make a decision", outcome:"Possible consequences", discussion:"Discuss in your group", notes:"Notes and recommendation", placeholder:"What do you choose, why, and whose perspective should you also consider?",
@@ -1946,6 +1955,7 @@ try {
 let lang = fromUrl === "en" || fromUrl === "pl" ? fromUrl : saved.lang === "en" ? "en" : "pl";
 let current = cases.find(item => item.id === parameters.get("case")) || cases[0];
 let cyberMode = parameters.get("case") === "cyber";
+let activeSection = parameters.has("case") ? "cases" : "theory";
 const work = saved.work && typeof saved.work === "object" ? saved.work : {};
 const languageButtons = [...document.querySelectorAll("[data-lang]")];
 const caseList = byId("case-list");
@@ -1970,7 +1980,23 @@ function caseAddress() {
 }
 
 function syncUrl() {
- if (isWeb && !isEmbedded) history.replaceState(null, "", caseAddress());
+ if (isWeb && !isEmbedded) {
+  const url = caseAddress();
+  if (activeSection === "theory") url.searchParams.delete("case");
+  history.replaceState(null, "", url);
+ }
+}
+
+function showSection(section, focusId) {
+ activeSection = section;
+ const showTheory = section === "theory";
+ byId("theory-view").hidden = !showTheory;
+ byId("cases-view").hidden = showTheory;
+ byId("open-theory").setAttribute("aria-current", showTheory ? "page" : "false");
+ byId("open-cases").setAttribute("aria-current", showTheory ? "false" : "page");
+ byId("skip").href = showTheory ? "#warmup-title" : cyberMode ? "#cy-title" : "#case-title";
+ syncUrl();
+ if (focusId) byId(focusId).focus();
 }
 
 function downloadText(filename, text) {
@@ -2080,10 +2106,11 @@ function render(focus = false, cyberTarget = "#cy-title") {
  const t = labels[lang];
  const c = current[lang];
  document.documentElement.lang = lang;
+ byId("section-nav").setAttribute("aria-label", t.nav);
  languageButtons.forEach(button => button.setAttribute("aria-pressed", button.dataset.lang === lang));
  const texts = {
   skip:t.skip, "cy-name":cyberTitle[lang], "cy-caption":cyberCopy[lang].nav, course:t.course, heading:t.heading, intro:t.intro, "case-label":t.list,
-  random:t.random,
+  random:t.random, "open-theory":warmupCopy[lang].title, "open-cases":t.cases,
   theme:t.themes[current.theme], "case-title":c.title, story:c.story, "concept-name":c.concept[0] + ".", concept:c.concept[1],
   role:c.role, "note-label":t.notes,
   download:t.download, share:t.share, status:"", "debrief-label":t.debrief, debrief:c.debrief,
@@ -2144,7 +2171,6 @@ function render(focus = false, cyberTarget = "#cy-title") {
  byId("notes").placeholder = t.placeholder;
  byId("notes").value = entry().notes || "";
  save();
- syncUrl();
  const casePanel = byId("case-panel");
  const decisionContent = byId("case-decision-content");
  const discussionContent = byId("case-discussion-content");
@@ -2153,7 +2179,7 @@ function render(focus = false, cyberTarget = "#cy-title") {
  casePanel.hidden = cyberMode;
  byId("cyber-panel").hidden = !cyberMode;
  byId("cy-open").setAttribute("aria-current", cyberMode);
- byId("skip").href = cyberMode ? "#cy-title" : "#case-title";
+ showSection(activeSection);
  if (cyberMode) {
   renderCyber(lang, focus ? cyberTarget : "");
  } else {
@@ -2164,10 +2190,13 @@ function render(focus = false, cyberTarget = "#cy-title") {
 
 byId("skip").addEventListener("click", event => {
  event.preventDefault();
- byId(cyberMode ? "cy-title" : "case-title").focus();
+ byId(activeSection === "theory" ? "warmup-title" : cyberMode ? "cy-title" : "case-title").focus();
 });
-byId("warmup-next").addEventListener("click", () => byId("case-label").focus());
+byId("open-theory").addEventListener("click", () => showSection("theory", "warmup-title"));
+byId("open-cases").addEventListener("click", () => showSection("cases", "case-label"));
+byId("warmup-next").addEventListener("click", () => showSection("cases", "case-label"));
 byId("warmup-article").addEventListener("click", () => {
+ activeSection = "cases";
  cyberMode = true;
  render(true, "#cy-summary-title");
 });
