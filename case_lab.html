@@ -23,6 +23,7 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
 .cy-range label{margin:0 0 6px}select{font:inherit;min-height:40px;max-width:100%;color:var(--ink);background:#fff;border:1px solid #9db3a7;border-radius:7px;padding:5px 9px}select:focus-visible,input:focus-visible,.cy-table-wrap:focus-visible{outline:3px solid #427b68;outline-offset:3px}
 .cy-progress strong{color:var(--green);margin-left:4px;font-variant-numeric:tabular-nums}
 .cy-tabs{display:grid;gap:8px;margin:8px 0 19px}.cy-task-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cy-task-group h3{font-size:.88rem;margin:3px 0 5px}.cy-task-buttons{display:grid;gap:5px}.cy-tabs button{display:flex;justify-content:space-between;align-items:center;gap:5px;text-align:left;line-height:1.2}.cy-tabs [aria-current]{background:var(--soft);border-color:#436c59}.cy-check{color:var(--green)}
+.cy-reading-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .cy-stage{border-radius:12px;padding:clamp(14px,2vw,23px);background:#f8faf6;border:1px solid var(--line)}.cy-stage h3{font-size:1.33rem}.cy-excerpt{margin:13px 0;padding:12px 14px;background:#e9f1e8;border-left:3px solid var(--green);border-radius:0 8px 8px 0}.cy-excerpt figcaption,.cy-figure figcaption{font-size:.87rem;font-weight:730;color:var(--green)}.cy-excerpt blockquote{margin:5px 0 0;font:1.05rem/1.5 var(--serif)}.cy-task-prompt{margin:12px 0;font-weight:650}
 .cy-options{display:grid;gap:6px}.cy-option{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font-weight:500;margin:0;cursor:pointer}.cy-option:hover,.cy-option:has(:checked){border-color:#54816d;background:#edf5ed}.cy-option input{margin:0;accent-color:var(--green);height:17px;width:17px;flex-shrink:0}
 .cy-map,.cy-matches,.cy-chart{display:grid;gap:9px}.cy-route,.cy-matches>div,.cy-chart-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,.5fr);gap:8px;align-items:center;background:#fff;border:1px solid var(--line);padding:9px;border-radius:7px}.cy-route-cities{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:center;gap:5px}.cy-route-cities span:nth-child(2){color:var(--green);text-align:center;font-weight:800}.cy-route-cities span:not(:nth-child(2)){background:#e9f0e8;border-radius:4px;padding:5px 7px;font-size:.86rem;font-weight:650}
@@ -38,8 +39,8 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
 .cy-study-group{margin-top:15px}.cy-study-group h4{margin:0 0 7px;font-size:1rem}.cy-study-group dl{margin:0;display:grid;gap:7px}.cy-study-card{padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#fff}.cy-study-card dt{font-weight:740;color:var(--green)}.cy-study-card dd{margin:2px 0 0}.cy-reading-intro{margin-top:6px}.cy-footnotes{color:var(--green);font-size:.81rem;font-weight:700;white-space:nowrap}.cy-footnotes a+a{margin-left:4px}.cy-origin{margin:8px 0 13px;font-size:.87rem;background:#fff}.cy-references li{scroll-margin-top:18px;overflow-wrap:anywhere}.cy-code-guide{padding-left:22px}.cy-range select{min-width:58px}.cy-weight-label{font-size:.93rem}.cy-practice{margin:11px 0;font-size:.96rem}
 .cy-stage .case-workshop-content{padding-top:9px}.case-chart{margin:12px 0;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}.case-chart figcaption{font-size:.84rem;color:var(--muted);margin-bottom:5px}.case-chart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin:8px 0}.case-chart-track{grid-column:1/-1;background:#e3ebe5;height:10px;border-radius:5px;overflow:hidden}.case-chart-track span{display:block;height:100%;background:var(--green)}
  .cy-summary{background:#fff;border:1px solid var(--line);border-radius:8px;margin:17px 0 22px;padding:clamp(12px,2.4vw,23px)}
- .cy-summary h4{margin:0 0 6px;font-size:1.24rem;line-height:1.3}
- .cy-summary h5{margin:0;font-size:1.03rem;line-height:1.35;color:var(--green)}
+ .cy-summary h3{margin:0 0 6px;font-size:1.24rem;line-height:1.3}
+ .cy-summary h4{margin:0;font-size:1.03rem;line-height:1.35;color:var(--green)}
  .cy-summary-part{padding-top:13px;margin-top:15px;border-top:1px solid var(--line)}
  .cy-summary-part p{margin:8px 0 0;max-width:76ch}
  .cy-summary-part .cy-summary-pages{margin:3px 0 0;color:var(--muted);font-size:.84rem}
@@ -679,11 +680,16 @@ const cyberLongReading = {
     ]
    ]
   ],
-  "promptTitle": "Przed rozwiązaniem zadań",
+  "tab": "Artykuł i pytania",
+  "promptTitle": "Pytania do artykułu",
+  "promptIntro": "Odpowiedzcie własnymi słowami. Przy każdej odpowiedzi wskażcie fragment streszczenia lub stronę artykułu.",
   "prompts": [
    "Która informacja w historii Liny tylko sprawia wrażenie wiarygodnej, a którą można potwierdzić niezależnie?",
    "Które elementy sprawy przekraczają granice państw?",
-   "Jaką informację ma bank, jaką platforma, a czego może dowiedzieć się uczelnia?"
+   "Jaką informację ma bank, jaką platforma, a czego może dowiedzieć się uczelnia?",
+   "Co Lina mogła wiedzieć przed przelewem? Jak jej sytuacja mogła wpłynąć na skuteczność socjotechniki?",
+   "Jaką zasadę mogłaby wprowadzić grupa z ogłoszeniami mieszkaniowymi? W jaki sposób nawiązuje ona do omawianej w tekście netykiety?",
+   "Co można wywnioskować z danych o korzystaniu z internetu w gospodarstwach domowych? Jakich danych potrzebowalibyście, żeby zbadać częstość oszustw?"
   ]
  },
  "en": {
@@ -731,11 +737,16 @@ const cyberLongReading = {
     ]
    ]
   ],
-  "promptTitle": "Before working on the case",
+  "tab": "Article and questions",
+  "promptTitle": "Questions on the article",
+  "promptIntro": "Answer in your own words. For each answer, refer to a section of the summary or a page of the article.",
   "prompts": [
    "Which detail in Lina’s story merely looks credible, and which claim could be confirmed independently?",
    "Which parts of the case cross national borders?",
-   "What information would the bank have, what might the platform see, and what could the university find out?"
+   "What information would the bank have, what might the platform see, and what could the university find out?",
+   "What could Lina have known before making the transfer? How might her circumstances affect the effectiveness of social engineering?",
+   "What rule could a housing listings group introduce? How does it relate to the netiquette discussed in the text?",
+   "What conclusions can you draw from the data on household internet use? What data would you need to study how often scams occur?"
   ]
  }
 };
@@ -1207,7 +1218,7 @@ function createCyberLab(root, state, save) {
  const choiceData = state.answers ??= {};
  const passed = state.passed ??= {};
  let step = Number.isInteger(state.step) ? Math.max(0, Math.min(state.step, taskOrder.length - 1)) : 0;
- let theory = state.theory ?? !Object.keys(choiceData).length;
+ let panel = state.panel ?? ((state.theory ?? !Object.keys(choiceData).length) ? "theory" : "task");
  let weight = state.weight === 2 ? 2 : 1;
  let threshold = [1,2,3].includes(state.threshold) ? state.threshold : 2;
  let lang = "pl";
@@ -1234,12 +1245,12 @@ function createCyberLab(root, state, save) {
  function articleSummary() {
   const summary = cyberLongReading[lang];
   const sections = summary.sections.map(([title, pages, paragraphs]) =>
-   '<section class="cy-summary-part"><h5>' + escape(title) + '</h5><p class="cy-summary-pages">' +
+   '<section class="cy-summary-part"><h4>' + escape(title) + '</h4><p class="cy-summary-pages">' +
    escape(pages) + citations([1]) + '</p>' + escList(paragraphs, "p") + '</section>').join("");
-  return '<section class="cy-summary" aria-labelledby="cy-summary-title"><h4 id="cy-summary-title" tabindex="-1">' +
-   escape(summary.title) + '</h4><p>' + escape(summary.intro) + '</p>' + sections +
-   '<section class="cy-summary-prompt"><h5>' + escape(summary.promptTitle) + '</h5><ol>' +
-   escList(summary.prompts) + '</ol></section></section>';
+  return '<div class="cy-summary"><h3 id="cy-summary-title" tabindex="-1">' +
+   escape(summary.title) + '</h3><p>' + escape(summary.intro) + '</p>' + sections +
+   '<section class="cy-summary-prompt"><h4>' + escape(summary.promptTitle) + '</h4><p>' + escape(summary.promptIntro) + '</p><ol>' +
+   escList(summary.prompts) + '</ol></section></div>';
  }
 
  function theoryPanel() {
@@ -1247,7 +1258,7 @@ function createCyberLab(root, state, save) {
    terms.map(([term, definition, refs]) => '<div class="cy-study-card"><dt>' + escape(term) + '</dt><dd>' +
     escape(definition) + citations(refs) + '</dd></div>').join("") + '</dl></div>').join("");
   return '<h3 id="cy-stage-title" tabindex="-1">' + escape(reading.title) + '</h3><p class="cy-reading-intro">' +
-   escape(reading.intro) + '</p>' + articleSummary() + groups + '<div class="actions"><button type="button" class="btn primary" data-step="0">' +
+   escape(reading.intro) + '</p>' + groups + '<div class="actions"><button type="button" class="btn primary" data-step="0">' +
    escape(reading.start) + '</button></div>';
  }
 
@@ -1420,35 +1431,38 @@ function createCyberLab(root, state, save) {
   t = cyberCopy[lang];
   reading = cyberTheory[lang];
   practice = cyberPractice[lang];
-  if (focus === "#cy-summary-title") {
-   theory = true;
-   state.theory = true;
+  if (focus === "#cy-summary-title" && panel !== "article") {
+   panel = state.panel = "article";
    save();
   }
   const theoryTab = '<button type="button" class="btn cy-theory-tab" data-theory' +
-   (theory ? ' aria-current="step"' : '') + '>' + escape(reading.tab) + '</button>';
+   (panel === "theory" ? ' aria-current="step"' : '') + '>' + escape(reading.tab) + '</button>';
+  const articleTab = '<button type="button" class="btn" data-article' +
+   (panel === "article" ? ' aria-current="step"' : '') + '>' + escape(cyberLongReading[lang].tab) + '</button>';
   const tabs = taskGroups.map((group, groupIndex) => {
    const titleId = "cy-level-" + groupIndex;
    const buttons = group.map(index =>
-    '<button type="button" class="btn" data-step="' + index + '"' + (!theory && index === step ? ' aria-current="step"' : '') +
+    '<button type="button" class="btn" data-step="' + index + '"' + (panel === "task" && index === step ? ' aria-current="step"' : '') +
     '><span>' + escape(taskTitle(index)) + '</span><span class="cy-check" aria-hidden="true"></span></button>').join("");
    return '<div class="cy-task-group" role="group" aria-labelledby="' + titleId + '"><h3 id="' + titleId + '">' +
     escape(t.levels[groupIndex]) + '</h3><div class="cy-task-buttons">' + buttons + '</div></div>';
   }).join("");
-  const stage = theory ? theoryPanel() : taskPanel();
+  const stage = panel === "article" ? articleSummary() : panel === "theory" ? theoryPanel() : taskPanel();
+  const stageTitle = panel === "article" ? "cy-summary-title" : "cy-stage-title";
   root.innerHTML = '<div class="kicker">' + escape(t.nav) + '</div><h2 id="cy-title" class="case-title" tabindex="-1">' +
    escape(cyberTitle[lang]) + '</h2><p class="story">' + escape(t.lead) + '</p><div class="cy-setting">' +
    escList(t.story, "p") + '</div><section class="cy-instructions" aria-labelledby="cy-instructions-title">' +
    '<h3 id="cy-instructions-title">' + escape(t.instructionTitle) + '</h3><ol>' + escList(t.instructions) + '</ol></section>' +
    '<div class="cy-setup"><p class="cy-progress" role="status">' + escape(t.progress) + ' <strong id="cy-progress"></strong></p></div>' +
-   '<nav class="cy-tabs" aria-label="' + escape(t.nav) + '">' + theoryTab + '<div class="cy-task-groups">' + tabs + '</div>' + '</nav><section class="cy-stage" aria-labelledby="cy-stage-title">' + stage + '</section>' +
+   '<nav class="cy-tabs" aria-label="' + escape(t.nav) + '">' + '<div class="cy-reading-tabs">' + theoryTab + articleTab +
+   '</div><div class="cy-task-groups">' + tabs + '</div></nav><section class="cy-stage" aria-labelledby="' + stageTitle + '">' + stage + '</section>' +
    '<section class="step"><h3>' + escape(t.recap) + '</h3><p>' + escape(t.recapText) +
    '</p><label for="cy-notes">' + escape(t.note) + '</label><textarea id="cy-notes"></textarea><div class="actions">' +
    '<button class="btn" type="button" data-notes>' + escape(t.export) + '</button>' +
    '</div></section><p class="cy-source">' + escape(reading.sourceGuide) + '</p>' + bibliography();
   find("#cy-notes").value = state.notes || "";
   updateProgress();
-  if (!theory && passed[step]) reportFeedback();
+  if (panel === "task" && passed[step]) reportFeedback();
   if (focus) find(focus)?.focus();
  }
 
@@ -1477,8 +1491,7 @@ function createCyberLab(root, state, save) {
 
  function goTo(index) {
   step = index;
-  theory = false;
-  state.theory = false;
+  panel = state.panel = "task";
   state.step = step;
   save();
   render(lang, "#cy-stage-title");
@@ -1497,11 +1510,11 @@ function createCyberLab(root, state, save) {
   const button = event.target.closest("button");
   if (!button) return;
   if (button.hasAttribute("data-theory")) {
-   theory = true;
-   state.theory = true;
+   panel = state.panel = "theory";
    save();
    render(lang, "#cy-stage-title");
   }
+  if (button.hasAttribute("data-article")) render(lang, "#cy-summary-title");
   if (button.hasAttribute("data-copy-code")) {
    let message = reading.copied;
    try {
